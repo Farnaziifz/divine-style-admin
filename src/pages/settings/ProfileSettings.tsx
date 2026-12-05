@@ -7,6 +7,8 @@ import {
 } from '../../services/user.service';
 import { Loader2, MapPin, Pencil, Plus, Save, Trash2, User } from 'lucide-react';
 import { Tabs } from '../../components/common/Tabs';
+import { NumericInput } from '../../components/common/NumericInput';
+import { toEnglishDigits } from '../../utils/digits';
 
 const ProfileSettings = () => {
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -224,10 +226,9 @@ const ProfileSettings = () => {
 
         <div className="space-y-2">
           <label className="block text-sm font-bold text-gray-700">کد ملی</label>
-          <input
-            type="text"
+          <NumericInput maxLength={10}
             value={nationalCode}
-            onChange={(e) => setNationalCode(e.target.value)}
+            onValueChange={setNationalCode}
             className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all dir-ltr text-left"
             placeholder="Code Melli"
           />
@@ -306,7 +307,7 @@ const ProfileSettings = () => {
             type="text"
             value={addressForm.plaque}
             onChange={(e) =>
-              setAddressForm((prev) => ({ ...prev, plaque: e.target.value }))
+              setAddressForm((prev) => ({ ...prev, plaque: toEnglishDigits(e.target.value) }))
             }
             className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
             placeholder="پلاک (اختیاری)"
@@ -315,17 +316,15 @@ const ProfileSettings = () => {
             type="text"
             value={addressForm.unit}
             onChange={(e) =>
-              setAddressForm((prev) => ({ ...prev, unit: e.target.value }))
+              setAddressForm((prev) => ({ ...prev, unit: toEnglishDigits(e.target.value) }))
             }
             className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
             placeholder="واحد (اختیاری)"
           />
-          <input
-            type="text"
+          <NumericInput maxLength={10}
             value={addressForm.postalCode}
-            onChange={(e) =>
-              setAddressForm((prev) => ({ ...prev, postalCode: e.target.value }))
-            }
+            onValueChange={(v) =>
+              setAddressForm((prev) => ({ ...prev, postalCode: v }))}
             className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all dir-ltr text-left"
             placeholder="کد پستی 10 رقمی"
           />

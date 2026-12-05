@@ -6,6 +6,7 @@ import {
   referralService,
   MAX_COMBINED_REFERRAL_PERCENT,
 } from '../../services/referral.service';
+import { NumericInput } from '../common/NumericInput';
 
 interface AddBloggerReferralModalProps {
   isOpen: boolean;
@@ -110,10 +111,9 @@ export const AddBloggerReferralModal = ({
 
         <div className="space-y-2">
           <label className="block text-sm font-bold text-gray-700">شماره موبایل بلاگر</label>
-          <input
-            type="text"
+          <NumericInput maxLength={11}
             value={mobile}
-            onChange={(e) => setMobile(e.target.value)}
+            onValueChange={setMobile}
             className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-zafting-accent outline-none dir-ltr text-left"
             placeholder="0912xxxxxxx"
           />
@@ -133,23 +133,21 @@ export const AddBloggerReferralModal = ({
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
             <label className="block text-sm font-bold text-gray-700">درصد تخفیف خریدار</label>
-            <input
-              type="number"
+            <NumericInput decimal
               min={0}
               max={MAX_COMBINED_REFERRAL_PERCENT}
               value={discountPercent}
-              onChange={(e) => setDiscountPercent(Number(e.target.value))}
+              onValueChange={(v) => setDiscountPercent(Number(v))}
               className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-zafting-accent outline-none dir-ltr text-left"
             />
           </div>
           <div className="space-y-2">
             <label className="block text-sm font-bold text-gray-700">درصد کش‌بک بلاگر</label>
-            <input
-              type="number"
+            <NumericInput decimal
               min={0}
               max={MAX_COMBINED_REFERRAL_PERCENT}
               value={cashbackPercent}
-              onChange={(e) => setCashbackPercent(Number(e.target.value))}
+              onValueChange={(v) => setCashbackPercent(Number(v))}
               className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-zafting-accent outline-none dir-ltr text-left"
             />
           </div>

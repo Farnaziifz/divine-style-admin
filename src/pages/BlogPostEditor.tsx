@@ -13,6 +13,7 @@ import {
   type BlogPost,
   type BlogPostStatus,
 } from '../services/blogPost.service';
+import { toEnglishDigits } from '../utils/digits';
 
 const formatDateTime = (value?: string | null) => {
   if (!value) return '-';
@@ -288,7 +289,7 @@ const BlogPostEditor = () => {
                 <input
                   type="text"
                   value={publishedAtText}
-                  onChange={(e) => setPublishedAtText(e.target.value)}
+                  onChange={(e) => setPublishedAtText(toEnglishDigits(e.target.value))}
                   placeholder="YYYY-MM-DD HH:mm"
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20 dir-ltr text-left"
                 />

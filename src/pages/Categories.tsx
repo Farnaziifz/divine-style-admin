@@ -16,6 +16,7 @@ import {
   Image as ImageIcon,
   Loader2,
 } from 'lucide-react';
+import { NumericInput } from '../components/common/NumericInput';
 
 const Categories = () => {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -309,11 +310,10 @@ const Categories = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 کد شروع
               </label>
-              <input
-                type="number"
+              <NumericInput
                 min={1}
                 value={codeStart}
-                onChange={(e) => setCodeStart(e.target.value)}
+                onValueChange={setCodeStart}
                 disabled={codeStartLocked}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20 disabled:bg-gray-100 disabled:text-gray-400"
                 placeholder="مثال: ۲۰۰"
@@ -329,12 +329,10 @@ const Categories = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 ضریب سود
               </label>
-              <input
-                type="number"
+              <NumericInput decimal
                 min={0}
-                step="0.01"
                 value={profitMultiplier}
-                onChange={(e) => setProfitMultiplier(e.target.value)}
+                onValueChange={setProfitMultiplier}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20"
                 placeholder="مثال: ۲.۵"
               />

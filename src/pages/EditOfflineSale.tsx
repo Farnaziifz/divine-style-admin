@@ -9,13 +9,9 @@ import {
   offlineSaleService,
   type CreateOfflineSaleItemPayload,
 } from '../services/offlineSale.service';
+import { NumericInput } from '../components/common/NumericInput';
 
 const DEBOUNCE_MS = 350;
-
-const formatThousands = (digits: string) => {
-  if (!digits) return '';
-  return new Intl.NumberFormat('en-US').format(Number(digits));
-};
 
 const onlyDigits = (value: string) => value.replace(/[^0-9]/g, '');
 
@@ -378,11 +374,10 @@ const EditOfflineSale = () => {
               />
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">تعداد</label>
-                <input
-                  type="number"
+                <NumericInput
                   min={1}
                   value={quantity}
-                  onChange={(e) => setQuantity(e.target.value)}
+                  onValueChange={setQuantity}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
                 />
               </div>
@@ -390,11 +385,10 @@ const EditOfflineSale = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   قیمت واحد (تومان)
                 </label>
-                <input
-                  type="number"
+                <NumericInput
                   min={0}
                   value={unitPrice}
-                  onChange={(e) => setUnitPrice(e.target.value)}
+                  onValueChange={setUnitPrice}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
                 />
               </div>
@@ -476,12 +470,11 @@ const EditOfflineSale = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">
               درصد کمیسیون محل فروش (اختیاری)
             </label>
-            <input
-              type="number"
+            <NumericInput decimal
               min={0}
               max={100}
               value={commissionPercent}
-              onChange={(e) => setCommissionPercent(e.target.value)}
+              onValueChange={setCommissionPercent}
               placeholder="مثلاً 20"
               className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
             />
@@ -490,11 +483,9 @@ const EditOfflineSale = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">
               مبلغ تخفیف (تومان، اختیاری)
             </label>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={formatThousands(discountAmount)}
-              onChange={(e) => setDiscountAmount(onlyDigits(e.target.value))}
+            <NumericInput thousands
+              value={discountAmount}
+              onValueChange={setDiscountAmount}
               placeholder="0"
               className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
             />
@@ -525,13 +516,11 @@ const EditOfflineSale = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">شماره موبایل</label>
-            <input
-              type="tel"
-              inputMode="numeric"
+            <NumericInput
               dir="ltr"
               maxLength={11}
               value={customerMobile}
-              onChange={(e) => setCustomerMobile(onlyDigits(toLatinDigits(e.target.value)))}
+              onValueChange={setCustomerMobile}
               placeholder="09123456789"
               className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent text-left"
             />

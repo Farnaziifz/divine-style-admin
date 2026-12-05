@@ -4,6 +4,7 @@ import { ConfirmModal } from '../common/ConfirmModal';
 import { Modal } from '../common/Modal';
 import { snappPayService } from '../../services/snappPay.service';
 import type { OrderItem, OrderPayment } from '../../services/order.service';
+import { NumericInput } from '../common/NumericInput';
 
 const errMessage = (e: unknown, fallback: string) => {
   const msg = (e as { response?: { data?: { message?: unknown } } })?.response?.data?.message;
@@ -199,17 +200,15 @@ export const SnappPayOrderPanel = ({ payment, items, canWrite, onChanged }: Prop
               >
                 <span className="text-sm text-gray-800 flex-1">{i.title}</span>
                 <span className="text-xs text-gray-500">از {i.quantity}</span>
-                <input
-                  type="number"
+                <NumericInput
                   min={0}
                   max={i.quantity}
                   value={quantities[i.id] ?? i.quantity}
-                  onChange={(e) =>
+                  onValueChange={(v) =>
                     setQuantities((prev) => ({
                       ...prev,
-                      [i.id]: Math.max(0, Math.min(i.quantity, Number(e.target.value) || 0)),
-                    }))
-                  }
+                      [i.id]: Math.max(0, Math.min(i.quantity, Number(v) || 0)),
+                    }))}
                   className="w-20 rounded-lg border border-gray-200 px-2 py-1 text-sm dir-ltr"
                 />
               </div>

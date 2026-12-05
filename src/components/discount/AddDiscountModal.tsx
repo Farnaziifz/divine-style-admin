@@ -15,6 +15,8 @@ import {
   gregorianYmdAddDays,
   gregorianYmdToday,
 } from '../../utils/persianDate';
+import { NumericInput } from '../common/NumericInput';
+import { toEnglishDigits } from '../../utils/digits';
 
 type UsageMode = 'public' | 'single_user';
 
@@ -253,7 +255,7 @@ export const AddDiscountModal = ({
                 <input
                   type="text"
                   value={code}
-                  onChange={(e) => setCode(e.target.value.toUpperCase())}
+                  onChange={(e) => setCode(toEnglishDigits(e.target.value).toUpperCase())}
                   className="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:border-zafting-accent outline-none dir-ltr text-left font-mono"
                   placeholder="CODE"
                 />
@@ -356,12 +358,11 @@ export const AddDiscountModal = ({
                 <label className="block text-sm font-bold text-gray-700">
                   {valueType === 'PERCENT' ? 'درصد تخفیف' : 'مبلغ تخفیف (تومان)'}
                 </label>
-                <input
-                  type="number"
+                <NumericInput
                   min={valueType === 'PERCENT' ? 1 : 1}
                   max={valueType === 'PERCENT' ? 100 : undefined}
                   value={value}
-                  onChange={(e) => setValue(Number(e.target.value))}
+                  onValueChange={(v) => setValue(Number(v))}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-zafting-accent outline-none dir-ltr text-left"
                 />
               </div>
@@ -369,12 +370,11 @@ export const AddDiscountModal = ({
                 <label className="block text-sm font-bold text-gray-700">
                   تعداد قابل استفاده
                 </label>
-                <input
-                  type="number"
+                <NumericInput
                   min={1}
                   placeholder="نامحدود"
                   value={maxUses}
-                  onChange={(e) => setMaxUses(e.target.value)}
+                  onValueChange={setMaxUses}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-zafting-accent outline-none dir-ltr text-left"
                 />
                 <p className="text-xs text-gray-400">خالی = نامحدود</p>

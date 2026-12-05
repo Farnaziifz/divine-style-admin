@@ -25,6 +25,7 @@ import {
 import { SearchableProductMultiSelect } from '../components/common/SearchableProductMultiSelect';
 import { Modal } from '../components/common/Modal';
 import { getImageUrl } from '../utils/image';
+import { NumericInput } from '../components/common/NumericInput';
 
 const WEEKDAY_LABELS = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
 
@@ -318,11 +319,10 @@ const ContentCalendar = () => {
             <p className="text-xs text-gray-500 mb-2">
               اگر محصولی قبلاً حداقل یکبار برنامه محتوایی داشته، هنوز موجودی داره، و از آخرین برنامه‌اش این‌قدر روز گذشته باشه، هر شب دوباره به اولین روز خالی اضافه می‌شه.
             </p>
-            <input
-              type="number"
+            <NumericInput
               min={1}
               value={replanIntervalDays}
-              onChange={(e) => setReplanIntervalDays(Math.max(1, Number(e.target.value) || 1))}
+              onValueChange={(v) => setReplanIntervalDays(Math.max(1, Number(v) || 1))}
               className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent text-sm"
             />
           </div>

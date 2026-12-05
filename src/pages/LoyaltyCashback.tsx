@@ -12,6 +12,7 @@ import {
 import { loyaltySegmentService, type LoyaltySegment } from '../services/loyaltySegment.service';
 import { gregorianYmdToday } from '../utils/persianDate';
 import { Plus, Edit2, Power, Loader2 } from 'lucide-react';
+import { NumericInput } from '../components/common/NumericInput';
 
 function startOfDayIso(ymd: string): string {
   const d = new Date(ymd);
@@ -356,12 +357,11 @@ const LoyaltyCashback = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 {valueType === 'PERCENTAGE' ? 'درصد کش‌بک' : 'مبلغ کش‌بک (تومان)'}
               </label>
-              <input
-                type="number"
+              <NumericInput
                 min={1}
                 max={valueType === 'PERCENTAGE' ? 100 : undefined}
                 value={value}
-                onChange={(e) => setValue(e.target.value)}
+                onValueChange={setValue}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20 dir-ltr text-left"
                 required
               />
@@ -373,11 +373,10 @@ const LoyaltyCashback = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 انقضای اعتبار (روز، اختیاری)
               </label>
-              <input
-                type="number"
+              <NumericInput
                 min={1}
                 value={expiresAfterDays}
-                onChange={(e) => setExpiresAfterDays(e.target.value)}
+                onValueChange={setExpiresAfterDays}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20 dir-ltr text-left"
                 placeholder="بدون انقضا"
               />
@@ -386,11 +385,10 @@ const LoyaltyCashback = () => {
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 حداقل مبلغ سفارش (تومان، اختیاری)
               </label>
-              <input
-                type="number"
+              <NumericInput
                 min={0}
                 value={minPurchaseAmount}
-                onChange={(e) => setMinPurchaseAmount(e.target.value)}
+                onValueChange={setMinPurchaseAmount}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20 dir-ltr text-left"
                 placeholder="بدون حداقل"
               />

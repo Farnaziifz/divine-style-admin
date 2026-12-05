@@ -47,6 +47,10 @@ import LoyaltyCreditPoints from './pages/LoyaltyCreditPoints';
 import LoyaltyChurnEvaluation from './pages/LoyaltyChurnEvaluation';
 import LoyaltyLoyaltyEvaluation from './pages/LoyaltyLoyaltyEvaluation';
 import LoyaltyReports from './pages/LoyaltyReports';
+import ClosetOverview from './pages/ClosetOverview';
+import ClosetItems from './pages/ClosetItems';
+import ClosetUsers from './pages/ClosetUsers';
+import ClosetSettings from './pages/ClosetSettings';
 
 const ProtectedRoute = ({ children }: { children: ReactNode }) => {
   const isAuthenticated = !!localStorage.getItem('accessToken');
@@ -156,6 +160,12 @@ function App() {
             <Route path="churn-evaluation" element={<LoyaltyChurnEvaluation />} />
             <Route path="loyalty-evaluation" element={<LoyaltyLoyaltyEvaluation />} />
             <Route path="reports" element={<LoyaltyReports />} />
+          </Route>
+          <Route path="closet">
+            <Route index element={<ClosetOverview />} />
+            <Route path="items" element={<ClosetItems />} />
+            <Route path="users" element={<ClosetUsers />} />
+            <Route path="settings" element={<ClosetSettings />} />
           </Route>
           <Route path="roles" element={<RoleManagement />} />
           <Route path="direct" element={<Chats />} />

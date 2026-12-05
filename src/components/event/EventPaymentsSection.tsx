@@ -9,6 +9,7 @@ import {
   type EventPaymentRow,
   type EventPaymentStatus,
 } from '../../services/event.service';
+import { NumericInput } from '../common/NumericInput';
 
 const PAGE_SIZE = 20;
 
@@ -215,11 +216,10 @@ function AssignModal({
               />
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">تعداد</label>
-                <input
-                  type="number"
+                <NumericInput
                   min={1}
                   value={quantity}
-                  onChange={(e) => setQuantity(e.target.value)}
+                  onValueChange={setQuantity}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
                 />
               </div>
@@ -227,11 +227,10 @@ function AssignModal({
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   قیمت واحد (تومان)
                 </label>
-                <input
-                  type="number"
+                <NumericInput
                   min={0}
                   value={unitPrice}
-                  onChange={(e) => setUnitPrice(e.target.value)}
+                  onValueChange={setUnitPrice}
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
                 />
               </div>

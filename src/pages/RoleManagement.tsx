@@ -24,6 +24,7 @@ const permissionOptions: PermissionOption[] = [
   { key: 'SITE_SETTINGS_MANAGE', label: 'تنظیمات سایت' },
   { key: 'CHAT_MANAGE', label: 'گفتگوها' },
   { key: 'LOYALTY_CLUB_MANAGE', label: 'مدیریت باشگاه مشتریان' },
+  { key: 'CLOSET_MANAGE', label: 'مدیریت اپلیکیشن و کمد دیجیتال' },
 ];
 
 const normalizePermissions = (p?: string[]) => (Array.isArray(p) ? p : []);

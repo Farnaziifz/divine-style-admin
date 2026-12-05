@@ -15,17 +15,22 @@ export const SearchInput = ({
   initialValue = '',
 }: SearchInputProps) => {
   const [value, setValue] = useState(initialValue);
-  const isFirstRun = useRef(true);
+  const [syncedValue, setSyncedValue] = useState(initialValue);
+  const lastSentRef = useRef(initialValue);
   const onSearchRef = useRef(onSearch);
   onSearchRef.current = onSearch;
 
+  // اگر مقدار از بیرون عوض شد (پاک کردن فیلترها / دکمهٔ back) فیلد را هم‌گام کن
+  if (syncedValue !== initialValue) {
+    setSyncedValue(initialValue);
+    if (initialValue !== value.trim()) setValue(initialValue);
+  }
+
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
+    if (value === lastSentRef.current) return;
 
     const timer = setTimeout(() => {
+      lastSentRef.current = value;
       onSearchRef.current(value);
     }, 500);
 

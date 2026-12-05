@@ -14,6 +14,8 @@ import {
 import { loyaltySegmentService, type LoyaltySegment } from '../services/loyaltySegment.service';
 import { gregorianYmdToday } from '../utils/persianDate';
 import { Plus, Edit2, Power, Loader2, X } from 'lucide-react';
+import { NumericInput } from '../components/common/NumericInput';
+import { toEnglishDigits } from '../utils/digits';
 
 const DEFAULT_USAGE_STAGES = [10, 15, 20];
 
@@ -380,7 +382,7 @@ const LoyaltyDiscountCodes = () => {
             <input
               type="text"
               value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
+              onChange={(e) => setCode(toEnglishDigits(e.target.value).toUpperCase())}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20 dir-ltr text-left font-mono"
               placeholder="CODE"
               required
@@ -404,12 +406,11 @@ const LoyaltyDiscountCodes = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   {valueType === 'PERCENTAGE' ? 'درصد تخفیف' : 'مبلغ تخفیف (تومان)'}
                 </label>
-                <input
-                  type="number"
+                <NumericInput
                   min={1}
                   max={valueType === 'PERCENTAGE' ? 100 : undefined}
                   value={value}
-                  onChange={(e) => setValue(e.target.value)}
+                  onValueChange={setValue}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20 dir-ltr text-left"
                   required
                 />
@@ -474,16 +475,14 @@ const LoyaltyDiscountCodes = () => {
                     <span className="w-20 shrink-0 text-sm text-gray-600">
                       خرید {i + 1}‌ام
                     </span>
-                    <input
-                      type="number"
+                    <NumericInput
                       min={1}
                       max={valueType === 'PERCENTAGE' ? 100 : undefined}
                       value={v}
-                      onChange={(e) =>
-                        setUsageStageValues((prev) =>
-                          prev.map((p, idx) => (idx === i ? e.target.value : p)),
-                        )
-                      }
+                      onValueChange={(next) =>
+                          setUsageStageValues((prev) =>
+                            prev.map((p, idx) => (idx === i ? next : p)),
+                          )}
                       className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20 dir-ltr text-left"
                       required
                     />
@@ -516,11 +515,10 @@ const LoyaltyDiscountCodes = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">
               حداقل مبلغ سفارش (تومان، اختیاری)
             </label>
-            <input
-              type="number"
+            <NumericInput
               min={0}
               value={minPurchaseAmount}
-              onChange={(e) => setMinPurchaseAmount(e.target.value)}
+              onValueChange={setMinPurchaseAmount}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zafting-accent/20 dir-ltr text-left"
               placeholder="بدون حداقل"
             />

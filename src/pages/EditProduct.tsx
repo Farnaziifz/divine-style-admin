@@ -29,6 +29,8 @@ import {
   Minimize2,
   Check,
 } from 'lucide-react';
+import { NumericInput } from '../components/common/NumericInput';
+import { sanitizeNumber, toEnglishDigits } from '../utils/digits';
 
 interface ImageItem {
   id: string;
@@ -623,24 +625,19 @@ const EditProduct = () => {
               <label className="block text-sm font-bold text-gray-700 mb-2">
                 قیمت تمام‌شده خالص (هزینه خرید، تومان)
               </label>
-              <input
-                type="number"
-                value={costPrice}
-                onChange={(e) => setCostPrice(Number(e.target.value))}
+              <NumericInput thousands
+                value={costPrice || ''}
+                onValueChange={(v) => setCostPrice(Number(v))}
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
               />
 
               <label className="block text-sm font-bold text-gray-700 mb-2 mt-4">
                 ضریب سود این محصول
               </label>
-              <input
-                type="number"
+              <NumericInput decimal
                 min={0}
-                step="0.01"
                 value={profitMultiplier ?? ''}
-                onChange={(e) =>
-                  setProfitMultiplier(e.target.value === '' ? undefined : Number(e.target.value))
-                }
+                onValueChange={(v) => setProfitMultiplier(v === '' ? undefined : Number(v))}
                 placeholder="مثلاً ۲.۵"
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
               />
@@ -678,14 +675,11 @@ const EditProduct = () => {
               <label className="block text-sm font-bold text-gray-700 mb-2">
                 تخفیف دستی (٪) — اختیاری
               </label>
-              <input
-                type="number"
+              <NumericInput
                 min={0}
                 max={100}
                 value={discountPercent ?? ''}
-                onChange={(e) =>
-                  setDiscountPercent(e.target.value === '' ? undefined : Number(e.target.value))
-                }
+                onValueChange={(v) => setDiscountPercent(v === '' ? undefined : Number(v))}
                 placeholder="مثلاً ۲۰"
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
               />
@@ -1017,12 +1011,9 @@ const EditProduct = () => {
                       <div className="border-b border-gray-100 pb-3">
                         <dt className="text-[11px] font-bold uppercase text-gray-500">موجودی</dt>
                         <dd className="mt-1">
-                          <input
-                            type="number"
+                          <NumericInput
                             value={variant.stock}
-                            onChange={(e) =>
-                              updateVariant(variant.id, 'stock', Number(e.target.value))
-                            }
+                            onValueChange={(v) => updateVariant(variant.id, 'stock', Number(v))}
                             className="w-full max-w-[8rem] rounded border px-2 py-2"
                           />
                         </dd>
@@ -1040,9 +1031,14 @@ const EditProduct = () => {
                                   type="text"
                                   value={String(variant.specifications[specKey] ?? '')}
                                   onChange={(e) =>
-                                    updateVariantSpec(variant.id, specKey, e.target.value)
+                                    updateVariantSpec(
+  variant.id,
+  specKey,
+  specDef.type === 'NUMBER' ? sanitizeNumber(e.target.value, true) : e.target.value,
+)
                                   }
                                   className="w-full rounded border px-2 py-2"
+                                  inputMode={specDef.type === 'NUMBER' ? 'decimal' : undefined}
                                   placeholder="مقدار..."
                                 />
                               </div>
@@ -1072,10 +1068,9 @@ const EditProduct = () => {
                         <td className="py-3">{variant.color || '-'}</td>
                         <td className="py-3">{variant.size || '-'}</td>
                         <td className="py-3">
-                             <input
-                                type="number"
+                             <NumericInput
                                 value={variant.stock}
-                                onChange={(e) => updateVariant(variant.id, 'stock', Number(e.target.value))}
+                                onValueChange={(v) => updateVariant(variant.id, 'stock', Number(v))}
                                 className="w-20 px-2 py-1 border rounded"
                             />
                         </td>
@@ -1091,8 +1086,13 @@ const EditProduct = () => {
                                             <input 
                                                 type="text"
                                                 value={String(variant.specifications[specKey] ?? '')}
-                                                onChange={(e) => updateVariantSpec(variant.id, specKey, e.target.value)}
+                                                onChange={(e) => updateVariantSpec(
+  variant.id,
+  specKey,
+  specDef.type === 'NUMBER' ? sanitizeNumber(e.target.value, true) : e.target.value,
+)}
                                                 className="px-2 py-1 border rounded w-32"
+                                                inputMode={specDef.type === 'NUMBER' ? 'decimal' : undefined}
                                                 placeholder="مقدار..."
                                             />
                                         </div>
@@ -1163,7 +1163,7 @@ const EditProduct = () => {
             <input
               type="text"
               value={newSizeName}
-              onChange={(e) => setNewSizeName(e.target.value)}
+              onChange={(e) => setNewSizeName(toEnglishDigits(e.target.value))}
               className="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-zafting-accent outline-none"
               placeholder="مثال: 42, XL, M"
             />

@@ -13,6 +13,7 @@ import {
 } from '../../services/orderNotificationPhone.service';
 import api from '../../services/api';
 import { SnappPaySettingsCard } from '../../components/settings/SnappPaySettingsCard';
+import { NumericInput } from '../../components/common/NumericInput';
 
 const tabs = [
   { key: 'shipping', label: 'تنظیمات ارسال', icon: Truck },
@@ -729,10 +730,9 @@ const SiteSettings = () => {
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     هزینه بسته‌بندی (تومان)
                   </label>
-                  <input
+                  <NumericInput
                     value={packagingCost}
-                    onChange={(e) => setPackagingCost(e.target.value)}
-                    inputMode="numeric"
+                    onValueChange={setPackagingCost}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
                     placeholder="مثال: 50000"
                   />
@@ -741,10 +741,9 @@ const SiteSettings = () => {
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     درصد مالیات
                   </label>
-                  <input
+                  <NumericInput decimal
                     value={taxPercent}
-                    onChange={(e) => setTaxPercent(e.target.value)}
-                    inputMode="numeric"
+                    onValueChange={setTaxPercent}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
                     placeholder="مثال: 10"
                   />
@@ -755,7 +754,7 @@ const SiteSettings = () => {
                   disabled={pricingSaving}
                   onClick={async () => {
                     const parsedPackaging = parsePriceInput(packagingCost) ?? 0;
-                    const parsedTax = parsePriceInput(taxPercent) ?? 0;
+                    const parsedTax = Number(taxPercent) || 0;
                     setPricingSaving(true);
                     setPricingError(null);
                     try {
@@ -807,10 +806,9 @@ const SiteSettings = () => {
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     حداقل مجموع سبد برای ارسال رایگان (تومان)
                   </label>
-                  <input
+                  <NumericInput
                     value={freeShippingThreshold}
-                    onChange={(e) => setFreeShippingThreshold(e.target.value)}
-                    inputMode="numeric"
+                    onValueChange={setFreeShippingThreshold}
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
                     placeholder="مثال: 2000000 (۰ = غیرفعال)"
                   />
@@ -882,12 +880,11 @@ const SiteSettings = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">
               قیمت (تومان) - اختیاری
             </label>
-            <input
+            <NumericInput
               value={newPrice}
-              onChange={(e) => setNewPrice(e.target.value)}
+              onValueChange={setNewPrice}
               className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
               placeholder="مثال: 120000"
-              inputMode="numeric"
             />
           </div>
 
@@ -960,14 +957,11 @@ const SiteSettings = () => {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">قیمت (تومان) - اختیاری</label>
-              <input
-                defaultValue={typeof editTarget.price === 'number' ? String(editTarget.price) : ''}
-                onChange={(e) => {
-                  const parsed = parsePriceInput(e.target.value);
-                  setEditTarget({ ...editTarget, price: parsed });
-                }}
+              <NumericInput
+                value={editTarget.price ?? ''}
+                onValueChange={(v) =>
+                  setEditTarget({ ...editTarget, price: v === '' ? null : Number(v) })}
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
-                inputMode="numeric"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
@@ -1030,9 +1024,9 @@ const SiteSettings = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">
               شماره موبایل *
             </label>
-            <input
+            <NumericInput maxLength={11}
               value={newPhoneNumber}
-              onChange={(e) => setNewPhoneNumber(e.target.value)}
+              onValueChange={setNewPhoneNumber}
               className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent"
               placeholder="09121234567"
               dir="ltr"

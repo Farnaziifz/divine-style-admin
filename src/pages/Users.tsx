@@ -5,12 +5,7 @@ import { Modal } from '../components/common/Modal';
 import { UserFilters } from '../components/users/UserFilters';
 import { userService, type UserProfile } from '../services/user.service';
 import { CheckCircle, XCircle, ShoppingBag, AlertCircle, Eye, Loader2, UserPlus } from 'lucide-react';
-
-/** ارقام فارسی/عربی را به لاتین تبدیل می‌کند */
-const toLatinDigits = (value: string) =>
-  value
-    .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
-    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+import { NumericInput } from '../components/common/NumericInput';
 
 const Users = () => {
   const [users, setUsers] = useState<UserProfile[]>([]);
@@ -227,13 +222,11 @@ const Users = () => {
           )}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">شماره موبایل</label>
-            <input
-              type="tel"
-              inputMode="numeric"
+            <NumericInput
               dir="ltr"
               maxLength={11}
               value={newMobile}
-              onChange={(e) => setNewMobile(toLatinDigits(e.target.value).replace(/[^0-9]/g, ''))}
+              onValueChange={setNewMobile}
               placeholder="09123456789"
               className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent text-left"
             />

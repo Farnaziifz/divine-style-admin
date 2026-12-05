@@ -21,6 +21,7 @@ import {
   Share2,
   Banknote,
   PartyPopper,
+  Smartphone,
 } from 'lucide-react';
 import logo from '../../assets/images/logo.svg';
 
@@ -135,6 +136,21 @@ const Sidebar = ({ mobileOpen = false, onNavigate }: SidebarProps) => {
               { name: 'ارزیابی ریزش مشتریان', path: '/loyalty-club/churn-evaluation' },
               { name: 'ارزیابی وفاداری مشتریان', path: '/loyalty-club/loyalty-evaluation' },
               { name: 'گزارش‌ها', path: '/loyalty-club/reports' },
+            ],
+          },
+        ]
+      : []),
+    ...(canSee('CLOSET_MANAGE')
+      ? [
+          {
+            name: 'اپلیکیشن و کمد دیجیتال',
+            icon: Smartphone,
+            path: '/closet',
+            children: [
+              { name: 'داشبورد اپ', path: '/closet' },
+              { name: 'لباس‌های کاربران', path: '/closet/items' },
+              { name: 'کاربران دارای کمد', path: '/closet/users' },
+              { name: 'تنظیمات کمد', path: '/closet/settings' },
             ],
           },
         ]

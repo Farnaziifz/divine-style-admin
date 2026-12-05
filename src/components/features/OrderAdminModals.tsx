@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Loader2, AlertTriangle } from 'lucide-react';
 import { Modal } from '../common/Modal';
 import type { OrderChangeImpact, OrderDetails, OrderItem } from '../../services/order.service';
+import { NumericInput } from '../common/NumericInput';
 
 const fmt = (n: number) => new Intl.NumberFormat('fa-IR').format(Math.round(n)) + ' تومان';
 
@@ -218,20 +219,19 @@ function EditItemForm({
         </div>
         <div>
           <label className="block text-sm text-gray-700 mb-1">تعداد</label>
-          <input className={inputCls} inputMode="numeric" value={quantity} onChange={(e) => setQuantity(e.target.value)} />
+          <NumericInput className={inputCls} value={quantity} onValueChange={setQuantity} />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="block text-sm text-gray-700 mb-1">قیمت واحد (تومان)</label>
-            <input className={inputCls} inputMode="numeric" value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} />
+            <NumericInput className={inputCls} value={unitPrice} onValueChange={setUnitPrice} />
           </div>
           <div>
             <label className="block text-sm text-gray-700 mb-1">قیمت بعد از تخفیف (اختیاری)</label>
-            <input
+            <NumericInput
               className={inputCls}
-              inputMode="numeric"
               value={unitDiscountPrice}
-              onChange={(e) => setUnitDiscountPrice(e.target.value)}
+              onValueChange={setUnitDiscountPrice}
               placeholder="بدون تخفیف"
             />
           </div>
@@ -348,11 +348,10 @@ export function EditAmountsModal({
         ].map(([label, value, set]) => (
           <div key={label as string}>
             <label className="block text-sm text-gray-700 mb-1">{label as string}</label>
-            <input
+            <NumericInput
               className={inputCls}
-              inputMode="numeric"
               value={value as string}
-              onChange={(e) => (set as (v: string) => void)(e.target.value)}
+              onValueChange={set as (v: string) => void}
             />
           </div>
         ))}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Copy, Loader2, XCircle } from 'lucide-react';
 import { snappPayService, type SnappPayAdminSettings } from '../../services/snappPay.service';
+import { NumericInput } from '../common/NumericInput';
 
 const CREDENTIAL_LABELS: Record<string, string> = {
   SNAPPPAY_BASE_URL: 'آدرس سرویس (Base URL)',
@@ -201,13 +202,12 @@ export const SnappPaySettingsCard = () => {
                 اگر در قرارداد با اسنپ‌پی دسته‌بندی‌های مختلف کمیسیون دارید، کد مربوطه را بگذارید؛
                 در غیر این صورت همان ۱۰۰ بماند. مسئولیت تطابق با قرارداد با شماست.
               </p>
-              <input
+              <NumericInput
                 id="snapp-commission"
-                type="number"
                 min={1}
                 value={commissionType}
                 disabled={saving}
-                onChange={(e) => setCommissionType(e.target.value)}
+                onValueChange={setCommissionType}
                 className="mt-2 w-40 rounded-lg border border-gray-200 px-3 py-2 text-sm dir-ltr"
               />
             </div>
@@ -303,11 +303,10 @@ export const SnappPaySettingsCard = () => {
               اسنپ‌پی ببینید.
             </p>
             <div className="flex items-center gap-2 flex-wrap">
-              <input
-                type="number"
+              <NumericInput
                 min={1}
                 value={testAmount}
-                onChange={(e) => setTestAmount(e.target.value)}
+                onValueChange={setTestAmount}
                 className="w-44 rounded-lg border border-gray-200 px-3 py-2 text-sm dir-ltr"
               />
               <span className="text-sm text-gray-500">تومان</span>

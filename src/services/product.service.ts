@@ -108,6 +108,42 @@ export interface ProductListParams {
   maxPrice?: number;
 }
 
+export const ADMIN_PRODUCT_SORTS = [
+  'stock_desc',
+  'variant_stock_desc',
+  'stock_asc',
+  'price_desc',
+  'price_asc',
+  'newest',
+  'oldest',
+  'best_selling',
+] as const;
+export type AdminProductSort = (typeof ADMIN_PRODUCT_SORTS)[number];
+
+export type AdminStockStatus = 'all' | 'in_stock' | 'low_stock' | 'partial' | 'out_of_stock';
+
+export interface AdminProductListParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  categoryId?: string;
+  collectionId?: string;
+  stockStatus?: AdminStockStatus;
+  size?: string;
+  color?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  hasDiscount?: boolean;
+  isFeatured?: boolean;
+  showInIntro?: boolean;
+  showInRack?: boolean;
+  sort?: AdminProductSort;
+}
+
+export interface AdminProductListResponse extends PaginatedResponse<Product> {
+  facets: { sizes: string[]; colors: string[] };
+}
+
 export interface OutOfStockProduct {
   id: string;
   title: string;
@@ -132,6 +168,11 @@ export const productService = {
 
   getAll: async (params?: ProductListParams): Promise<PaginatedResponse<Product>> => {
     const response = await api.get('/products', { params });
+    return response.data;
+  },
+
+  getAdminList: async (params: AdminProductListParams): Promise<AdminProductListResponse> => {
+    const response = await api.get('/products/admin-list', { params });
     return response.data;
   },
 
