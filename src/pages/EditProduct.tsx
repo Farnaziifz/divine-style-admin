@@ -535,7 +535,7 @@ const EditProduct = () => {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none"
               />
             </div>
             <div>
@@ -572,7 +572,7 @@ const EditProduct = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none"
             />
           </div>
           <div>
@@ -585,7 +585,7 @@ const EditProduct = () => {
               onChange={(e) => setGuarantee(e.target.value)}
               placeholder="مثال: ۱۲ ماه گارانتی اصالت و سلامت کالا"
               maxLength={200}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none"
             />
           </div>
 
@@ -601,7 +601,7 @@ const EditProduct = () => {
                 onChange={(e) => setMetaTitle(e.target.value)}
                 placeholder="اگر خالی بماند، از نام محصول استفاده می‌شود"
                 maxLength={70}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none"
               />
               <p className="text-xs text-gray-500 mt-1">{metaTitle.length}/۷۰ کاراکتر</p>
             </div>
@@ -615,7 +615,7 @@ const EditProduct = () => {
                 rows={2}
                 placeholder="متنی که زیر لینک محصول تو نتایج گوگل نشون داده می‌شه"
                 maxLength={300}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none"
               />
               <p className="text-xs text-gray-500 mt-1">{metaDescription.length}/۳۰۰ کاراکتر</p>
             </div>
@@ -628,7 +628,7 @@ const EditProduct = () => {
               <NumericInput thousands
                 value={costPrice || ''}
                 onValueChange={(v) => setCostPrice(Number(v))}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none"
               />
 
               <label className="block text-sm font-bold text-gray-700 mb-2 mt-4">
@@ -639,7 +639,7 @@ const EditProduct = () => {
                 value={profitMultiplier ?? ''}
                 onValueChange={(v) => setProfitMultiplier(v === '' ? undefined : Number(v))}
                 placeholder="مثلاً ۲.۵"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none"
               />
 
               <div className="mt-3 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm space-y-1.5">
@@ -681,7 +681,7 @@ const EditProduct = () => {
                 value={discountPercent ?? ''}
                 onValueChange={(v) => setDiscountPercent(v === '' ? undefined : Number(v))}
                 placeholder="مثلاً ۲۰"
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none"
               />
             </div>
 

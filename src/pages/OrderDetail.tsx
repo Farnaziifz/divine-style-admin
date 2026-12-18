@@ -234,7 +234,7 @@ const OrderDetail = () => {
                 value={replyMessage}
                 onChange={(e) => setReplyMessage(e.target.value)}
                 placeholder="پاسخ ادمین..."
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#6B5B54] transition-all min-h-[90px]"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#1E6F52] transition-all min-h-[90px]"
               />
               <div className="flex gap-2 mt-3">
                 <button
@@ -589,7 +589,7 @@ const OrderDetail = () => {
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 placeholder="پیام خود را بنویسید..."
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#6B5B54] transition-all min-h-[100px]"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#1E6F52] transition-all min-h-[100px]"
               />
               <div className="flex justify-end mt-3">
                 <button

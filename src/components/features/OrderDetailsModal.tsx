@@ -166,7 +166,7 @@ export const OrderDetailsModal = ({ orderCode, onClose }: OrderDetailsModalProps
                 value={replyMessage}
                 onChange={(e) => setReplyMessage(e.target.value)}
                 placeholder="پاسخ ادمین..."
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#6B5B54] transition-all min-h-[90px]"
+                className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#1E6F52] transition-all min-h-[90px]"
               />
               <div className="flex gap-2 mt-3">
                 <button
@@ -196,7 +196,7 @@ export const OrderDetailsModal = ({ orderCode, onClose }: OrderDetailsModalProps
                     }
                   }}
                   disabled={commentSaving || !replyMessage.trim()}
-                  className="px-4 py-2 rounded-lg bg-[#6B5B54] text-white hover:bg-[#5A4A43] transition-colors text-sm font-medium disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-[#1E6F52] text-white hover:bg-[#5A4A43] transition-colors text-sm font-medium disabled:opacity-50"
                 >
                   {commentSaving ? 'در حال ثبت...' : 'ثبت پاسخ'}
                 </button>
@@ -286,7 +286,7 @@ export const OrderDetailsModal = ({ orderCode, onClose }: OrderDetailsModalProps
                         setSavingStatus(false);
                       }
                     }}
-                    className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#6B5B54] text-white hover:bg-[#5A4A43] transition-colors font-medium disabled:opacity-50 flex items-center justify-center h-[42px]"
+                    className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#1E6F52] text-white hover:bg-[#5A4A43] transition-colors font-medium disabled:opacity-50 flex items-center justify-center h-[42px]"
                   >
                     {savingStatus ? <Loader2 className="animate-spin" size={18} /> : 'ثبت تغییرات'}
                   </button>
@@ -483,7 +483,7 @@ export const OrderDetailsModal = ({ orderCode, onClose }: OrderDetailsModalProps
                       value={newComment}
                       onChange={(e) => setNewComment(e.target.value)}
                       placeholder="پیام خود را بنویسید..."
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#6B5B54] transition-all min-h-[100px]"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#1E6F52] transition-all min-h-[100px]"
                     />
                     <div className="flex justify-end mt-3">
                       <button
@@ -511,7 +511,7 @@ export const OrderDetailsModal = ({ orderCode, onClose }: OrderDetailsModalProps
                           }
                         }}
                         disabled={commentSaving || !newComment.trim()}
-                        className="px-6 py-2.5 rounded-xl bg-[#6B5B54] text-white hover:bg-[#5A4A43] transition-colors font-medium disabled:opacity-50 flex items-center gap-2"
+                        className="px-6 py-2.5 rounded-xl bg-[#1E6F52] text-white hover:bg-[#5A4A43] transition-colors font-medium disabled:opacity-50 flex items-center gap-2"
                       >
                         {commentSaving ? <Loader2 className="animate-spin" size={18} /> : null}
                         ثبت پیام

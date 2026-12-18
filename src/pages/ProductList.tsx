@@ -95,7 +95,7 @@ const PriceFilter = ({
       }}
       placeholder={placeholder}
       aria-label={placeholder}
-      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-[#6B5B54] outline-none"
+      className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white focus:border-[#1E6F52] outline-none"
     />
   );
 };
@@ -417,7 +417,7 @@ const ProductList = () => {
                     className={`w-16 px-2 py-1 rounded-lg border text-sm outline-none ${
                       error
                         ? 'border-red-300 focus:border-red-400'
-                        : 'border-gray-200 focus:border-[#6B5B54]'
+                        : 'border-gray-200 focus:border-[#1E6F52]'
                     } ${v.stock === 0 ? 'text-red-600' : ''}`}
                   />
                   {isSaving ? (
@@ -522,7 +522,7 @@ const ProductList = () => {
               onClick={() => updateParams({ stockStatus: option.value })}
               className={`px-4 py-2 rounded-full text-sm border transition-colors ${
                 stockStatus === option.value
-                  ? 'bg-[#6B5B54] border-[#6B5B54] text-white'
+                  ? 'bg-[#1E6F52] border-[#1E6F52] text-white'
                   : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
               }`}
             >
@@ -589,7 +589,7 @@ const ProductList = () => {
         <div className="flex items-center justify-between gap-3 text-sm text-gray-500">
           <span>{isLoading ? '...' : `${total.toLocaleString('fa-IR')} محصول`}</span>
           {hasActiveFilters && (
-            <button type="button" onClick={clearFilters} className="text-[#6B5B54] underline">
+            <button type="button" onClick={clearFilters} className="text-[#1E6F52] underline">
               پاک کردن فیلترها
             </button>
           )}

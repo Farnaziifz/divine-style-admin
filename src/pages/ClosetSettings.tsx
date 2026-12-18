@@ -13,7 +13,7 @@ const ClosetSettings = () => {
   }, []);
 
   if (!settings) {
-    return <div className="flex justify-center py-20"><Loader2 className="animate-spin text-[#6B5B54]" size={32} /></div>;
+    return <div className="flex justify-center py-20"><Loader2 className="animate-spin text-[#1E6F52]" size={32} /></div>;
   }
 
   const save = async () => {
@@ -39,7 +39,7 @@ const ClosetSettings = () => {
             <b className="block text-sm">فعال بودن کمد دیجیتال</b>
             <span className="text-xs text-gray-500">با خاموش شدن، افزودن لباس جدید در اپ متوقف می‌شود (لباس‌های قبلی دیده می‌شوند).</span>
           </span>
-          <input type="checkbox" className="mt-1 h-5 w-5 accent-[#6B5B54]" checked={settings.enabled} onChange={(e) => setSettings({ ...settings, enabled: e.target.checked })} />
+          <input type="checkbox" className="mt-1 h-5 w-5 accent-[#1E6F52]" checked={settings.enabled} onChange={(e) => setSettings({ ...settings, enabled: e.target.checked })} />
         </label>
 
         <label className="flex items-start justify-between gap-4">
@@ -47,7 +47,7 @@ const ClosetSettings = () => {
             <b className="block text-sm">تگ‌گذاری خودکار با هوش مصنوعی</b>
             <span className="text-xs text-gray-500">دسته، رنگ و فصل لباس را از روی عکس تشخیص می‌دهد. هر عکس یک بار هزینهٔ vision API دارد.</span>
           </span>
-          <input type="checkbox" className="mt-1 h-5 w-5 accent-[#6B5B54]" checked={settings.aiTagging} onChange={(e) => setSettings({ ...settings, aiTagging: e.target.checked })} />
+          <input type="checkbox" className="mt-1 h-5 w-5 accent-[#1E6F52]" checked={settings.aiTagging} onChange={(e) => setSettings({ ...settings, aiTagging: e.target.checked })} />
         </label>
 
         <label className="block">
@@ -63,7 +63,7 @@ const ClosetSettings = () => {
         </label>
 
         <div className="flex items-center gap-3">
-          <button onClick={() => void save()} disabled={saving} className="flex items-center gap-2 rounded-lg bg-[#6B5B54] px-5 py-2 text-sm text-white disabled:opacity-50">
+          <button onClick={() => void save()} disabled={saving} className="flex items-center gap-2 rounded-lg bg-[#1E6F52] px-5 py-2 text-sm text-white disabled:opacity-50">
             {saving && <Loader2 size={14} className="animate-spin" />} ذخیره
           </button>
           {message && <span className={`text-sm ${message.ok ? 'text-green-700' : 'text-red-600'}`}>{message.text}</span>}

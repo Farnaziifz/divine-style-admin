@@ -89,7 +89,7 @@ const Login = () => {
                 value={phoneNumber}
                 onChange={handlePhoneChange}
                 placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹"
-                className="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:border-[#6B5B54] focus:ring-0 outline-none transition-all text-left dir-ltr text-lg placeholder:text-right"
+                className="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:border-[#1E6F52] focus:ring-0 outline-none transition-all text-left dir-ltr text-lg placeholder:text-right"
                 required
                 autoFocus
               />
@@ -98,14 +98,14 @@ const Login = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-[#6B5B54] hover:bg-[#5A4B45] text-white font-bold text-lg py-4 px-6 rounded-xl transition-all transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg shadow-[#6B5B54]/20"
+              className="w-full bg-[#1E6F52] hover:bg-[#123C2C] text-white font-bold text-lg py-4 px-6 rounded-xl transition-all transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg shadow-[#1E6F52]/20"
             >
               {isLoading ? 'در حال ارسال...' : 'ادامه'}
             </button>
           </form>
 
           <p className="text-center text-xs text-gray-400 mt-8">
-            با ورود به اپلیکیشن، <a href="#" className="text-[#6B5B54] hover:underline">قوانین و مقررات</a> را می‌پذیرید.
+            با ورود به اپلیکیشن، <a href="#" className="text-[#1E6F52] hover:underline">قوانین و مقررات</a> را می‌پذیرید.
           </p>
         </div>
       </div>
@@ -144,7 +144,7 @@ const Login = () => {
                             <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i}`} alt="User" />
                         </div>
                     ))}
-                    <div className="w-10 h-10 rounded-full border-2 border-[#2A2A2A] bg-[#6B5B54] flex items-center justify-center text-xs font-bold">
+                    <div className="w-10 h-10 rounded-full border-2 border-[#2A2A2A] bg-[#1E6F52] flex items-center justify-center text-xs font-bold">
                         +2k
                     </div>
                 </div>

@@ -42,7 +42,7 @@ export function Table<T extends { id: string | number }>({
   if (isLoading) {
     return (
       <div className="flex items-center justify-center rounded-2xl border border-gray-100 bg-white py-20">
-        <Loader2 className="animate-spin text-[#6B5B54]" size={32} />
+        <Loader2 className="animate-spin text-[#1E6F52]" size={32} />
       </div>
     );
   }

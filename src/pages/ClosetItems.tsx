@@ -98,7 +98,7 @@ const ClosetItems = () => {
           <button
             onClick={() => void reprocessAll()}
             disabled={busy}
-            className="flex items-center gap-2 rounded-lg bg-[#6B5B54] px-3 py-2 text-sm text-white disabled:opacity-50"
+            className="flex items-center gap-2 rounded-lg bg-[#1E6F52] px-3 py-2 text-sm text-white disabled:opacity-50"
           >
             <Wand2 size={16} /> پردازش مجدد همهٔ ناموفق‌ها
           </button>
@@ -109,7 +109,7 @@ const ClosetItems = () => {
       {userId && (
         <p className="text-sm text-gray-500">
           فیلتر روی یک کاربر فعال است.{' '}
-          <button className="text-[#6B5B54] underline" onClick={() => { const n = new URLSearchParams(params); n.delete('userId'); setParams(n); }}>
+          <button className="text-[#1E6F52] underline" onClick={() => { const n = new URLSearchParams(params); n.delete('userId'); setParams(n); }}>
             حذف فیلتر
           </button>
         </p>
@@ -120,7 +120,7 @@ const ClosetItems = () => {
           <button
             key={s ?? 'all'}
             onClick={() => setStatus(s)}
-            className={`rounded-full border px-3 py-1 ${status === s ? 'border-[#6B5B54] bg-[#6B5B54] text-white' : 'border-gray-200 bg-white text-gray-600'}`}
+            className={`rounded-full border px-3 py-1 ${status === s ? 'border-[#1E6F52] bg-[#1E6F52] text-white' : 'border-gray-200 bg-white text-gray-600'}`}
           >
             {s ? STATUS_META[s].label : 'همه'}
           </button>
@@ -128,7 +128,7 @@ const ClosetItems = () => {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-20"><Loader2 className="animate-spin text-[#6B5B54]" size={32} /></div>
+        <div className="flex justify-center py-20"><Loader2 className="animate-spin text-[#1E6F52]" size={32} /></div>
       ) : rows.length === 0 ? (
         <p className="py-20 text-center text-gray-400">موردی یافت نشد</p>
       ) : (
@@ -158,7 +158,7 @@ const ClosetItems = () => {
                   </div>
                 )}
                 <button
-                  className="block text-[#6B5B54] hover:underline dir-ltr"
+                  className="block text-[#1E6F52] hover:underline dir-ltr"
                   onClick={() => { const n = new URLSearchParams(params); n.set('userId', item.user.id); setParams(n); setPage(1); }}
                 >
                   {item.user.mobile}

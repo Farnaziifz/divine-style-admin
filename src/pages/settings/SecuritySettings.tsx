@@ -42,7 +42,7 @@ const SecuritySettings = () => {
   return (
     <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 max-w-md h-fit">
       <div className="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
-        <div className="p-2 bg-[#6B5B54]/10 rounded-lg text-[#6B5B54]">
+        <div className="p-2 bg-[#1E6F52]/10 rounded-lg text-[#1E6F52]">
           <Lock size={24} />
         </div>
         <h2 className="text-xl font-bold text-[#2A2A2A]">امنیت و رمز عبور</h2>
@@ -63,7 +63,7 @@ const SecuritySettings = () => {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all dir-ltr"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all dir-ltr"
             placeholder="********"
           />
         </div>
@@ -74,7 +74,7 @@ const SecuritySettings = () => {
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all dir-ltr"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all dir-ltr"
             placeholder="********"
           />
         </div>

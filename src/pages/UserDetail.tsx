@@ -245,7 +245,7 @@ const UserDetail = () => {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center h-full py-20">
-        <Loader2 className="animate-spin text-[#6B5B54]" size={48} />
+        <Loader2 className="animate-spin text-[#1E6F52]" size={48} />
       </div>
     );
   }
@@ -254,7 +254,7 @@ const UserDetail = () => {
     return (
         <div className="flex flex-col items-center justify-center h-full py-20 gap-4">
             <p className="text-gray-500">کاربر یافت نشد</p>
-            <Link to="/users" className="text-[#6B5B54] underline">بازگشت به لیست کاربران</Link>
+            <Link to="/users" className="text-[#1E6F52] underline">بازگشت به لیست کاربران</Link>
         </div>
     );
   }
@@ -266,7 +266,7 @@ const UserDetail = () => {
       icon: <ShoppingBag size={18} />,
       content: ordersLoading ? (
         <div className="flex justify-center py-12">
-          <Loader2 className="animate-spin text-[#6B5B54]" size={32} />
+          <Loader2 className="animate-spin text-[#1E6F52]" size={32} />
         </div>
       ) : (
         <Table
@@ -288,7 +288,7 @@ const UserDetail = () => {
       icon: <CreditCard size={18} />,
       content: paymentsLoading ? (
         <div className="flex justify-center py-12">
-          <Loader2 className="animate-spin text-[#6B5B54]" size={32} />
+          <Loader2 className="animate-spin text-[#1E6F52]" size={32} />
         </div>
       ) : (
         <Table
@@ -319,7 +319,7 @@ const UserDetail = () => {
       {/* Profile Card */}
       <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
         <div className="flex items-start gap-6">
-            <div className="w-20 h-20 rounded-full bg-[#6B5B54]/10 flex items-center justify-center text-[#6B5B54]">
+            <div className="w-20 h-20 rounded-full bg-[#1E6F52]/10 flex items-center justify-center text-[#1E6F52]">
                 <User size={40} />
             </div>
             <div className="flex-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

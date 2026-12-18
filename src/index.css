@@ -24,8 +24,11 @@
 @theme {
   --color-zafting-bg: #E8E0D9;
   --color-zafting-text: #2A2A2A;
-  --color-zafting-accent: #6B5B54;
-  
+  /* Synced with divine-style-next's brand accent: dark emerald */
+  --color-zafting-accent: #1E6F52;
+  --color-zafting-accent-deep: #123C2C;
+  --color-zafting-accent-soft: #DCE8DF;
+
   --font-serif: "Playfair Display", "Noto Naskh Arabic", serif;
   --font-sans: "Inter", "IRANSans", sans-serif;
   --font-persian: "IRANSans", sans-serif;

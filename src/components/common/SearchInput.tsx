@@ -45,7 +45,7 @@ export const SearchInput = ({
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder={placeholder}
-        className="w-full pr-10 pl-10 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
+        className="w-full pr-10 pl-10 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all"
       />
       {value && (
         <button

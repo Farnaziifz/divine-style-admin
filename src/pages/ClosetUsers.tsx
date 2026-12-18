@@ -37,7 +37,7 @@ const ClosetUsers = () => {
       key: 'user',
       title: 'کاربر',
       render: (u) => (
-        <Link to={`/users/${u.id}`} className="text-[#6B5B54] hover:underline">
+        <Link to={`/users/${u.id}`} className="text-[#1E6F52] hover:underline">
           {u.name || '—'} <span className="text-xs text-gray-400 dir-ltr">({u.mobile})</span>
         </Link>
       ),
@@ -55,7 +55,7 @@ const ClosetUsers = () => {
       key: 'actions',
       title: '',
       render: (u) => (
-        <Link to={`/closet/items?userId=${u.id}`} className="text-xs text-[#6B5B54] underline">
+        <Link to={`/closet/items?userId=${u.id}`} className="text-xs text-[#1E6F52] underline">
           مشاهدهٔ کمد
         </Link>
       ),

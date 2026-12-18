@@ -7,7 +7,7 @@ import { NumericInput } from '../common/NumericInput';
 const fmt = (n: number) => new Intl.NumberFormat('fa-IR').format(Math.round(n)) + ' تومان';
 
 const inputCls =
-  'w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#6B5B54] transition-all';
+  'w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white outline-none focus:border-[#1E6F52] transition-all';
 
 const errMsg = (e: unknown) =>
   (e as { response?: { data?: { message?: string | string[] } } })?.response?.data?.message ?? 'خطا در انجام عملیات';
@@ -61,7 +61,7 @@ function Actions({
         onClick={onSubmit}
         disabled={loading}
         className={`flex-1 py-3 rounded-xl font-bold text-white flex items-center justify-center gap-2 disabled:opacity-70 ${
-          danger ? 'bg-red-500 hover:bg-red-600' : 'bg-[#6B5B54] hover:bg-[#5a4b45]'
+          danger ? 'bg-red-500 hover:bg-red-600' : 'bg-[#1E6F52] hover:bg-[#123c2c]'
         }`}
       >
         {loading && <Loader2 className="animate-spin" size={18} />}

@@ -73,7 +73,7 @@ export const Select = ({
             error
               ? 'border-red-500'
               : isOpen
-              ? 'border-[#6B5B54] ring-1 ring-[#6B5B54]'
+              ? 'border-[#1E6F52] ring-1 ring-[#1E6F52]'
               : 'border-gray-200 hover:border-gray-300'
           }
         `}
@@ -102,7 +102,7 @@ export const Select = ({
                   const base =
                     'px-3 py-2.5 rounded-lg cursor-pointer flex items-center justify-between transition-colors';
                   const selected =
-                    opt.selectedClassName || 'bg-[#6B5B54]/5 text-[#6B5B54] font-medium';
+                    opt.selectedClassName || 'bg-[#1E6F52]/5 text-[#1E6F52] font-medium';
                   const notSelected = `text-gray-700 hover:bg-gray-50 ${opt.className || ''}`;
                   const className = `${base} ${isSelected ? selected : notSelected}`;
 

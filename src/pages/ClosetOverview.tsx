@@ -24,8 +24,8 @@ import {
   formatPct,
 } from '../utils/closetLabels';
 
-const ACCENT = '#6B5B54';
-const PALETTE = ['#6B5B54', '#c9a227', '#3b7ddd', '#3f9a5b', '#c0262d', '#7b4fb3', '#ea7a2c', '#9ca3af'];
+const ACCENT = '#1E6F52';
+const PALETTE = ['#1E6F52', '#c9a227', '#3b7ddd', '#3f9a5b', '#c0262d', '#7b4fb3', '#ea7a2c', '#9ca3af'];
 const DAY_OPTIONS = [7, 30, 90];
 
 const shortDay = (iso: string) =>
@@ -84,7 +84,7 @@ const ClosetOverview = () => {
   if (loading && !data) {
     return (
       <div className="flex justify-center py-24">
-        <Loader2 className="animate-spin text-[#6B5B54]" size={32} />
+        <Loader2 className="animate-spin text-[#1E6F52]" size={32} />
       </div>
     );
   }
@@ -93,7 +93,7 @@ const ClosetOverview = () => {
       <div className="flex flex-col items-center gap-3 py-24 text-gray-500">
         <AlertTriangle size={40} className="text-amber-500" />
         <p>دریافت آمار ناموفق بود</p>
-        <button onClick={() => void load()} className="rounded-lg bg-[#6B5B54] px-4 py-2 text-sm text-white">
+        <button onClick={() => void load()} className="rounded-lg bg-[#1E6F52] px-4 py-2 text-sm text-white">
           تلاش مجدد
         </button>
       </div>
@@ -121,7 +121,7 @@ const ClosetOverview = () => {
               <button
                 key={d}
                 onClick={() => setDays(d)}
-                className={`px-3 py-1.5 ${days === d ? 'bg-[#6B5B54] text-white' : 'text-gray-600 hover:bg-gray-50'}`}
+                className={`px-3 py-1.5 ${days === d ? 'bg-[#1E6F52] text-white' : 'text-gray-600 hover:bg-gray-50'}`}
               >
                 {formatNum(d)} روز
               </button>
@@ -160,7 +160,7 @@ const ClosetOverview = () => {
             ناموفق: {formatNum(queue.failed)}
           </span>
           {queue.failed > 0 && (
-            <Link to="/closet/items?status=FAILED" className="text-[#6B5B54] underline">
+            <Link to="/closet/items?status=FAILED" className="text-[#1E6F52] underline">
               مشاهده و پردازش مجدد
             </Link>
           )}
@@ -254,7 +254,7 @@ const ClosetOverview = () => {
                 <span className="h-4 w-4 shrink-0 rounded-full border border-gray-200" style={{ background: colorHex(c.color) }} />
                 <span className="w-20 shrink-0">{colorLabel(c.color)}</span>
                 <div className="h-2 flex-1 rounded bg-gray-100">
-                  <div className="h-2 rounded bg-[#6B5B54]" style={{ width: `${(c.count / maxColor) * 100}%` }} />
+                  <div className="h-2 rounded bg-[#1E6F52]" style={{ width: `${(c.count / maxColor) * 100}%` }} />
                 </div>
                 <span className="w-10 text-left text-gray-500">{formatNum(c.count)}</span>
               </li>
@@ -282,7 +282,7 @@ const ClosetOverview = () => {
             {data.topUsers.length === 0 && <li className="text-sm text-gray-400">هنوز دیتایی نیست</li>}
             {data.topUsers.map((u) => (
               <li key={u.id} className="flex items-center justify-between text-sm">
-                <Link to={`/users/${u.id}`} className="flex items-center gap-2 text-[#6B5B54] hover:underline">
+                <Link to={`/users/${u.id}`} className="flex items-center gap-2 text-[#1E6F52] hover:underline">
                   <Users size={14} />
                   {u.name || '—'} <span className="text-xs text-gray-400 dir-ltr">{u.mobile}</span>
                 </Link>

@@ -162,7 +162,7 @@ const Users = () => {
         <div className="flex justify-center">
             <Link
                 to={`/users/${user.id}`}
-                className="p-2 text-gray-500 hover:text-[#6B5B54] hover:bg-[#6B5B54]/10 rounded-lg transition-colors"
+                className="p-2 text-gray-500 hover:text-[#1E6F52] hover:bg-[#1E6F52]/10 rounded-lg transition-colors"
                 title="مشاهده جزئیات"
             >
                 <Eye size={18} />

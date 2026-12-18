@@ -26,14 +26,14 @@ export const Tabs = ({ tabs, activeTab, onTabChange }: TabsProps) => {
                 onClick={() => onTabChange(tab.id)}
                 className={`flex items-center gap-2 pb-4 px-2 text-sm font-bold transition-all relative whitespace-nowrap ${
                   isActive
-                    ? 'text-[#6B5B54]'
+                    ? 'text-[#1E6F52]'
                     : 'text-gray-400 hover:text-gray-600'
                 }`}
               >
                 {tab.icon}
                 <span>{tab.label}</span>
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#6B5B54] rounded-t-full" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1E6F52] rounded-t-full" />
                 )}
               </button>
             );

@@ -180,7 +180,7 @@ const Collections = () => {
         <h1 className="text-2xl font-bold text-[#2A2A2A]">مدیریت کالکشن‌ها</h1>
         <button
           onClick={() => { resetForm(); setIsModalOpen(true); }}
-          className="flex items-center gap-2 bg-[#6B5B54] hover:bg-[#5A4B45] text-white px-4 py-2 rounded-xl transition-all shadow-lg shadow-[#6B5B54]/20"
+          className="flex items-center gap-2 bg-[#1E6F52] hover:bg-[#123C2C] text-white px-4 py-2 rounded-xl transition-all shadow-lg shadow-[#1E6F52]/20"
         >
           <Plus size={20} />
           <span>افزودن کالکشن</span>
@@ -209,7 +209,7 @@ const Collections = () => {
             {/* Image Upload */}
             <div className="space-y-2">
                 <label className="block text-sm font-bold text-gray-700">تصویر کالکشن</label>
-                <div className="border-2 border-dashed border-gray-300 rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#6B5B54] transition-colors relative">
+                <div className="border-2 border-dashed border-gray-300 rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#1E6F52] transition-colors relative">
                     <input 
                         type="file" 
                         accept="image/*" 
@@ -235,7 +235,7 @@ const Collections = () => {
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all"
                     placeholder="عنوان کالکشن..."
                     required
                 />
@@ -246,7 +246,7 @@ const Collections = () => {
                 <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all min-h-[100px]"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all min-h-[100px]"
                     placeholder="توضیحات (اختیاری)..."
                 />
             </div>
@@ -257,7 +257,7 @@ const Collections = () => {
                     id="isActive"
                     checked={isActive}
                     onChange={(e) => setIsActive(e.target.checked)}
-                    className="w-5 h-5 accent-[#6B5B54] rounded cursor-pointer"
+                    className="w-5 h-5 accent-[#1E6F52] rounded cursor-pointer"
                 />
                 <label htmlFor="isActive" className="text-sm font-bold text-gray-700 cursor-pointer">
                     فعال باشد
@@ -268,7 +268,7 @@ const Collections = () => {
                 <button
                     type="submit"
                     disabled={isSaving}
-                    className="flex items-center justify-center gap-2 w-full bg-[#6B5B54] hover:bg-[#5A4B45] text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-[#6B5B54]/20 disabled:opacity-70"
+                    className="flex items-center justify-center gap-2 w-full bg-[#1E6F52] hover:bg-[#123C2C] text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-[#1E6F52]/20 disabled:opacity-70"
                 >
                     {isSaving ? <Loader2 className="animate-spin" size={20} /> : (editingId ? <Edit2 size={20} /> : <Plus size={20} />)}
                     {editingId ? 'ذخیره تغییرات' : 'افزودن کالکشن'}

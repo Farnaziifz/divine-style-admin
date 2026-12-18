@@ -162,7 +162,7 @@ const Otp = () => {
               <span className="text-lg dir-ltr font-mono">{phoneNumber}</span>
               <button 
                 onClick={() => navigate('/login')}
-                className="text-[#6B5B54] text-sm font-bold hover:underline flex items-center gap-1"
+                className="text-[#1E6F52] text-sm font-bold hover:underline flex items-center gap-1"
               >
                 <Edit2 size={14} />
                 ویرایش
@@ -215,7 +215,7 @@ const Otp = () => {
                       value={digit}
                       onChange={(e) => handleOtpChange(index, e.target.value)}
                       onKeyDown={(e) => handleKeyDown(index, e)}
-                      className="w-14 h-14 text-center text-2xl font-bold rounded-xl border-2 border-gray-200 focus:border-[#6B5B54] focus:ring-0 outline-none transition-all"
+                      className="w-14 h-14 text-center text-2xl font-bold rounded-xl border-2 border-gray-200 focus:border-[#1E6F52] focus:ring-0 outline-none transition-all"
                       autoFocus={index === 0}
                     />
                   ))}
@@ -233,7 +233,7 @@ const Otp = () => {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:border-[#6B5B54] focus:ring-0 outline-none transition-all text-lg"
+                  className="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:border-[#1E6F52] focus:ring-0 outline-none transition-all text-lg"
                   placeholder="رمز عبور خود را وارد کنید"
                   autoFocus
                 />
@@ -243,7 +243,7 @@ const Otp = () => {
             <button
               type="submit"
               disabled={isLoading || (loginMethod === 'otp' && otp.some(d => !d)) || (loginMethod === 'password' && !password)}
-              className="w-full bg-[#6B5B54] hover:bg-[#5A4B45] text-white font-bold text-lg py-4 px-6 rounded-xl transition-all transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg shadow-[#6B5B54]/20"
+              className="w-full bg-[#1E6F52] hover:bg-[#123C2C] text-white font-bold text-lg py-4 px-6 rounded-xl transition-all transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg shadow-[#1E6F52]/20"
             >
               {isLoading ? 'در حال بررسی...' : 'تایید و ورود'}
             </button>
@@ -258,7 +258,7 @@ const Otp = () => {
                   <button
                     type="button"
                     onClick={handleResendOtp}
-                    className="text-[#6B5B54] text-sm font-bold hover:underline"
+                    className="text-[#1E6F52] text-sm font-bold hover:underline"
                   >
                     ارسال مجدد کد
                   </button>
@@ -303,7 +303,7 @@ const Otp = () => {
                             <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i}`} alt="User" />
                         </div>
                     ))}
-                    <div className="w-10 h-10 rounded-full border-2 border-[#2A2A2A] bg-[#6B5B54] flex items-center justify-center text-xs font-bold">
+                    <div className="w-10 h-10 rounded-full border-2 border-[#2A2A2A] bg-[#1E6F52] flex items-center justify-center text-xs font-bold">
                         +2k
                     </div>
                 </div>

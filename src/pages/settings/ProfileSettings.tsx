@@ -167,7 +167,7 @@ const ProfileSettings = () => {
   if (isLoadingProfile) {
     return (
       <div className="flex items-center justify-center h-64">
-        <Loader2 className="animate-spin text-[#6B5B54]" size={48} />
+        <Loader2 className="animate-spin text-[#1E6F52]" size={48} />
       </div>
     );
   }
@@ -175,7 +175,7 @@ const ProfileSettings = () => {
   const profileTabContent = (
     <div className="space-y-6">
       <div className="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
-        <div className="p-2 bg-[#6B5B54]/10 rounded-lg text-[#6B5B54]">
+        <div className="p-2 bg-[#1E6F52]/10 rounded-lg text-[#1E6F52]">
           <User size={24} />
         </div>
         <h2 className="text-xl font-bold text-[#2A2A2A]">مشخصات فردی</h2>
@@ -197,7 +197,7 @@ const ProfileSettings = () => {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all"
               placeholder="نام خود را وارد کنید"
             />
           </div>
@@ -207,7 +207,7 @@ const ProfileSettings = () => {
               type="text"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all"
               placeholder="نام خانوادگی خود را وارد کنید"
             />
           </div>
@@ -219,7 +219,7 @@ const ProfileSettings = () => {
             type="text"
             value={job}
             onChange={(e) => setJob(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all"
             placeholder="شغل خود را وارد کنید"
           />
         </div>
@@ -229,7 +229,7 @@ const ProfileSettings = () => {
           <NumericInput maxLength={10}
             value={nationalCode}
             onValueChange={setNationalCode}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all dir-ltr text-left"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all dir-ltr text-left"
             placeholder="Code Melli"
           />
         </div>
@@ -249,7 +249,7 @@ const ProfileSettings = () => {
           <button
             type="submit"
             disabled={isSavingProfile}
-            className="flex items-center justify-center gap-2 w-full bg-[#6B5B54] hover:bg-[#5A4B45] text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-[#6B5B54]/20 disabled:opacity-70"
+            className="flex items-center justify-center gap-2 w-full bg-[#1E6F52] hover:bg-[#123C2C] text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg shadow-[#1E6F52]/20 disabled:opacity-70"
           >
             {isSavingProfile ? <Loader2 className="animate-spin" size={20} /> : <Save size={20} />}
             ذخیره تغییرات
@@ -262,7 +262,7 @@ const ProfileSettings = () => {
   const addressesTabContent = (
     <div className="space-y-6">
       <div className="flex items-center gap-3 mb-2 border-b border-gray-100 pb-4">
-        <div className="p-2 bg-[#6B5B54]/10 rounded-lg text-[#6B5B54]">
+        <div className="p-2 bg-[#1E6F52]/10 rounded-lg text-[#1E6F52]">
           <MapPin size={24} />
         </div>
         <h2 className="text-xl font-bold text-[#2A2A2A]">آدرس‌ها</h2>
@@ -276,7 +276,7 @@ const ProfileSettings = () => {
             onChange={(e) =>
               setAddressForm((prev) => ({ ...prev, province: e.target.value }))
             }
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all"
             placeholder="استان"
             required
           />
@@ -286,7 +286,7 @@ const ProfileSettings = () => {
             onChange={(e) =>
               setAddressForm((prev) => ({ ...prev, city: e.target.value }))
             }
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all"
             placeholder="شهر"
             required
           />
@@ -297,7 +297,7 @@ const ProfileSettings = () => {
           onChange={(e) =>
             setAddressForm((prev) => ({ ...prev, address: e.target.value }))
           }
-          className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all min-h-[90px]"
+          className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all min-h-[90px]"
           placeholder="آدرس کامل"
           required
         />
@@ -309,7 +309,7 @@ const ProfileSettings = () => {
             onChange={(e) =>
               setAddressForm((prev) => ({ ...prev, plaque: toEnglishDigits(e.target.value) }))
             }
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all"
             placeholder="پلاک (اختیاری)"
           />
           <input
@@ -318,14 +318,14 @@ const ProfileSettings = () => {
             onChange={(e) =>
               setAddressForm((prev) => ({ ...prev, unit: toEnglishDigits(e.target.value) }))
             }
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all"
             placeholder="واحد (اختیاری)"
           />
           <NumericInput maxLength={10}
             value={addressForm.postalCode}
             onValueChange={(v) =>
               setAddressForm((prev) => ({ ...prev, postalCode: v }))}
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#6B5B54] outline-none transition-all dir-ltr text-left"
+            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#1E6F52] outline-none transition-all dir-ltr text-left"
             placeholder="کد پستی 10 رقمی"
           />
         </div>
@@ -345,7 +345,7 @@ const ProfileSettings = () => {
           <button
             type="submit"
             disabled={isSavingAddress}
-            className="flex items-center justify-center gap-2 bg-[#6B5B54] hover:bg-[#5A4B45] text-white font-bold py-2.5 px-5 rounded-xl transition-all disabled:opacity-70"
+            className="flex items-center justify-center gap-2 bg-[#1E6F52] hover:bg-[#123C2C] text-white font-bold py-2.5 px-5 rounded-xl transition-all disabled:opacity-70"
           >
             {isSavingAddress ? (
               <Loader2 className="animate-spin" size={18} />
@@ -371,7 +371,7 @@ const ProfileSettings = () => {
       <div className="space-y-3">
         {isLoadingAddresses ? (
           <div className="flex justify-center py-6">
-            <Loader2 className="animate-spin text-[#6B5B54]" size={28} />
+            <Loader2 className="animate-spin text-[#1E6F52]" size={28} />
           </div>
         ) : addresses.length === 0 ? (
           <p className="text-sm text-gray-500">هنوز آدرسی ثبت نشده است.</p>
@@ -385,7 +385,7 @@ const ProfileSettings = () => {
                 <div className="text-sm font-bold text-[#2A2A2A]">
                   {addressItem.province} - {addressItem.city}
                   {addressItem.isDefault && (
-                    <span className="mr-2 text-xs text-[#6B5B54] bg-[#6B5B54]/10 px-2 py-1 rounded-full">
+                    <span className="mr-2 text-xs text-[#1E6F52] bg-[#1E6F52]/10 px-2 py-1 rounded-full">
                       پیش‌فرض
                     </span>
                   )}
@@ -394,7 +394,7 @@ const ProfileSettings = () => {
                   <button
                     type="button"
                     onClick={() => startEditAddress(addressItem)}
-                    className="text-[#6B5B54] hover:text-[#5A4B45]"
+                    className="text-[#1E6F52] hover:text-[#123C2C]"
                   >
                     <Pencil size={18} />
                   </button>
