@@ -368,20 +368,10 @@ export function EventPaymentsSection({ eventId }: { eventId: string }) {
           تراکنش‌های ایونت
           <span className="text-xs font-normal text-gray-400">({total})</span>
         </h3>
-        <select
-          value={filter}
-          onChange={(e) => {
+        <Select value={filter} onChange={(e) => {
             setFilter(e.target.value as PaymentFilter);
             setPage(1);
-          }}
-          className="px-3 py-2 rounded-xl border border-gray-200 text-sm outline-none focus:border-zafting-accent bg-white"
-        >
-          {FILTER_OPTIONS.map((o) => (
-            <option key={o.value} value={o.value}>
-              {o.label}
-            </option>
-          ))}
-        </select>
+          }} options={FILTER_OPTIONS.map(o => ({ value: o.value, label: o.label }))} ariaLabel="فیلتر تراکنش‌ها" size="sm" fullWidth={false} className="min-w-28" />
       </div>
 
       {error && <p className="text-sm text-red-600">{error}</p>}

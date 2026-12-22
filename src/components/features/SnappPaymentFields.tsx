@@ -1,3 +1,4 @@
+import { Select } from '../common/Select';
 import { useEffect } from 'react';
 import { PersianDatePicker } from '../common/PersianDatePicker';
 import { NumericInput } from '../common/NumericInput';
@@ -13,14 +14,12 @@ export function SnappPaymentFields({ value, onChange }: { value: ManualPayment; 
     return () => { cancelled = true; };
   }, [value, onChange]);
   const input = 'w-full rounded-xl border border-gray-200 p-3 bg-white';
-  return <div className="sm:col-span-2 rounded-xl border border-blue-100 bg-blue-50/40 p-4 space-y-3">
+  return <div className="sm:col-span-2 rounded-xl border border-zafting-accent/15 bg-zafting-accent/5 p-4 space-y-3">
     <label className="block text-sm">روش پرداخت
-      <select className={input} value={value.method} onChange={e => onChange({ ...value, method: e.target.value as ManualPayment['method'] })}>
-        <option value="CASH">نقدی / انتقال وجه</option><option value="CARD">کارت‌خوان</option><option value="SNAPPPAY">لینک پرداخت اسنپ‌پی</option>
-      </select>
+      <Select value={value.method} onChange={e => onChange({ ...value, method: e.target.value as ManualPayment['method'] })} options={[{ value: 'CASH', label: 'نقدی / انتقال وجه' }, { value: 'CARD', label: 'کارت‌خوان' }, { value: 'SNAPPPAY', label: 'لینک پرداخت اسنپ‌پی' }]} ariaLabel="روش پرداخت"  />
     </label>
     {value.method === 'SNAPPPAY' && <>
-      <p className="text-sm text-blue-900">تاریخ فروش را برابر تاریخ پرداخت موفق اسنپ‌پی انتخاب کنید؛ درآمد در همان ماه ثبت می‌شود. موعد دریافت پول مستقل است.</p>
+      <p className="text-sm text-zafting-text">تاریخ فروش را برابر تاریخ پرداخت موفق اسنپ‌پی انتخاب کنید؛ درآمد در همان ماه ثبت می‌شود. موعد دریافت پول مستقل است.</p>
       <label className="block text-sm">درصد مؤثر کارمزد اسنپ‌پی (شامل کسورات قراردادی)
         <NumericInput decimal min={0} max={100} className={input} value={value.fee} onValueChange={fee => onChange({ ...value, fee })} />
       </label>

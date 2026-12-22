@@ -1,3 +1,4 @@
+import { Select } from '../../components/common/Select';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Loader2, Plus, Settings2, Truck, Edit2, Trash2, Power, Bell } from 'lucide-react';
@@ -545,16 +546,8 @@ const SiteSettings = () => {
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     انتخاب سرویس
                   </label>
-                  <select
-                    value={otpProvider}
-                    onChange={(e) =>
-                      setOtpProvider(e.target.value as 'ussdpanel' | 'sms_ir')
-                    }
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-zafting-accent bg-white"
-                  >
-                    <option value="ussdpanel">USSD Panel (پیش‌فرض)</option>
-                    <option value="sms_ir">sms.ir</option>
-                  </select>
+                  <Select value={otpProvider} onChange={(e) =>
+                      setOtpProvider(e.target.value as 'ussdpanel' | 'sms_ir')} options={[{ value: 'ussdpanel', label: 'USSD Panel (پیش‌فرض)' }, { value: 'sms_ir', label: 'sms.ir' }]} ariaLabel="سرویس پیامک"  />
                 </div>
 
                 <button

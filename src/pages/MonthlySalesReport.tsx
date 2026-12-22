@@ -1,3 +1,4 @@
+import { Select } from '../components/common/Select';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -110,30 +111,8 @@ const MonthlySalesReport = () => {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-serif text-zafting-accent">گزارش فروش ماهانه</h1>
         <div className="flex items-center gap-2">
-          <select
-            value={month}
-            onChange={(e) => setMonth(Number(e.target.value))}
-            className="px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white"
-          >
-            {JALALI_MONTH_NAMES.map((name, idx) =>
-              idx + 1 > maxMonth ? null : (
-                <option key={name} value={idx + 1}>
-                  {name}
-                </option>
-              ),
-            )}
-          </select>
-          <select
-            value={year}
-            onChange={(e) => setYear(Number(e.target.value))}
-            className="px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white"
-          >
-            {yearOptions.map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
+          <Select value={month} onChange={(e) => setMonth(Number(e.target.value))} options={JALALI_MONTH_NAMES.map((label, i) => ({ value: i + 1, label })).filter(o => o.value <= maxMonth)} ariaLabel="ماه گزارش" size="sm" fullWidth={false} className="min-w-28" />
+          <Select value={year} onChange={(e) => setYear(Number(e.target.value))} options={yearOptions.map(y => ({ value: y, label: String(y) }))} ariaLabel="سال گزارش" size="sm" fullWidth={false} className="min-w-28" />
         </div>
       </div>
 

@@ -1,13 +1,21 @@
-import { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Check } from 'lucide-react';
+import {
+  useState,
+  useRef,
+  useEffect,
+  useLayoutEffect,
+  useId,
+  type KeyboardEvent,
+} from "react";
+import { createPortal } from "react-dom";
+import { ChevronDown, Check } from "lucide-react";
 
 interface Option {
   label: string;
   value: string | number;
   className?: string;
   selectedClassName?: string;
+  disabled?: boolean;
 }
-
 interface SelectProps {
   label?: string;
   options: Option[];
@@ -17,6 +25,9 @@ interface SelectProps {
   fullWidth?: boolean;
   className?: string;
   placeholder?: string;
+  disabled?: boolean;
+  ariaLabel?: string;
+  size?: "sm" | "md";
 }
 
 export const Select = ({
@@ -26,108 +37,247 @@ export const Select = ({
   onChange,
   error,
   fullWidth = true,
-  className = '',
-  placeholder = 'انتخاب کنید',
+  className = "",
+  placeholder = "انتخاب کنید",
+  disabled = false,
+  ariaLabel,
+  size = "md",
 }: SelectProps) => {
+  const id = useId();
   const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(-1);
+  const [position, setPosition] = useState({
+    left: 0,
+    top: 0,
+    width: 0,
+    maxHeight: 240,
+  });
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const search = useRef({ text: "", time: 0 });
+  const selected = options.find((o) => o.value === value);
+  const open = (last = false) => {
+    if (disabled) return;
+    const selectedIndex = options.findIndex(
+      (o) => o.value === value && !o.disabled,
+    );
+    const available = options
+      .map((o, i) => (o.disabled ? -1 : i))
+      .filter((i) => i >= 0);
+    setActive(
+      selectedIndex >= 0
+        ? selectedIndex
+        : ((last ? available[available.length - 1] : available[0]) ?? -1),
+    );
+    setIsOpen(true);
+  };
+  const choose = (index: number) => {
+    const option = options[index];
+    if (!option || option.disabled) return;
+    onChange({ target: { value: option.value } });
+    setIsOpen(false);
+    trigger.current?.focus();
+  };
 
-  const selectedOption = options.find((opt) => opt.value === value);
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const place = () => {
+      const rect = trigger.current?.getBoundingClientRect();
+      if (!rect) return;
+      const below = window.innerHeight - rect.bottom - 12;
+      const above = rect.top - 12;
+      const upward = below < 180 && above > below;
+      const maxHeight = Math.max(48, Math.min(240, upward ? above : below));
+      const height = Math.min(maxHeight, menu.current?.scrollHeight || 240);
+      const width = Math.min(Math.max(rect.width, 160), window.innerWidth - 24);
+      setPosition({
+        left: Math.max(
+          12,
+          Math.min(rect.right - width, window.innerWidth - width - 12),
+        ),
+        top: upward ? rect.top - height - 8 : rect.bottom + 8,
+        width,
+        maxHeight,
+      });
+    };
+    place();
+    window.addEventListener("resize", place);
+    const scroll = (event: Event) => {
+      if (!menu.current?.contains(event.target as Node)) place();
+    };
+    window.addEventListener("scroll", scroll, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", scroll, true);
+    };
+  }, [isOpen, options.length]);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+    if (!isOpen) return;
+    const outside = (event: PointerEvent) => {
       if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
+        !trigger.current?.contains(event.target as Node) &&
+        !menu.current?.contains(event.target as Node)
+      )
+        setIsOpen(false);
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [isOpen]);
+  useEffect(() => {
+    if (isOpen)
+      document
+        .getElementById(`${id}-option-${active}`)
+        ?.scrollIntoView({ block: "nearest" });
+  }, [active, isOpen, id]);
+
+  const keyboard = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "Escape") {
+      if (isOpen) {
+        event.stopPropagation();
+        event.preventDefault();
         setIsOpen(false);
       }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
-  const handleSelect = (optionValue: string | number) => {
-    onChange({ target: { value: optionValue } });
-    setIsOpen(false);
+      return;
+    }
+    if (event.key === "Tab") {
+      setIsOpen(false);
+      return;
+    }
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      if (isOpen) choose(active);
+      else open();
+      return;
+    }
+    if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+      event.preventDefault();
+      if (!isOpen) {
+        open(event.key === "ArrowUp" || event.key === "End");
+        return;
+      }
+      const indices = options
+        .map((o, i) => (o.disabled ? -1 : i))
+        .filter((i) => i >= 0);
+      const current = indices.indexOf(active);
+      const next =
+        event.key === "Home"
+          ? 0
+          : event.key === "End"
+            ? indices.length - 1
+            : (current +
+                (event.key === "ArrowDown" ? 1 : -1) +
+                indices.length) %
+              indices.length;
+      setActive(indices[next] ?? -1);
+    } else if (
+      event.key.length === 1 &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey
+    ) {
+      const text =
+        Date.now() - search.current.time > 700
+          ? event.key
+          : search.current.text + event.key;
+      search.current = { text, time: Date.now() };
+      const index = options.findIndex(
+        (o) =>
+          !o.disabled &&
+          o.label.toLocaleLowerCase().startsWith(text.toLocaleLowerCase()),
+      );
+      if (index >= 0) {
+        if (!isOpen) setIsOpen(true);
+        setActive(index);
+      }
+    }
   };
 
   return (
     <div
-      className={`${fullWidth ? 'w-full' : ''} ${className} relative`}
-      ref={containerRef}
+      className={`${fullWidth ? "w-full" : "inline-block"} min-w-0 ${className}`}
     >
       {label && (
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label
+          htmlFor={id}
+          className="block text-sm font-medium text-gray-700 mb-1"
+        >
           {label}
         </label>
       )}
-
-      <div
-        className={`
-          w-full px-4 py-3 rounded-xl border bg-white outline-none transition-all cursor-pointer flex items-center justify-between
-          ${
-            error
-              ? 'border-red-500'
-              : isOpen
-              ? 'border-[#1E6F52] ring-1 ring-[#1E6F52]'
-              : 'border-gray-200 hover:border-gray-300'
-          }
-        `}
-        onClick={() => setIsOpen(!isOpen)}
+      <button
+        ref={trigger}
+        id={id}
+        type="button"
+        role="combobox"
+        disabled={disabled}
+        aria-label={ariaLabel ?? label ?? placeholder}
+        aria-expanded={isOpen && !disabled}
+        aria-haspopup="listbox"
+        aria-controls={isOpen ? `${id}-list` : undefined}
+        aria-activedescendant={
+          isOpen && active >= 0 ? `${id}-option-${active}` : undefined
+        }
+        aria-invalid={!!error}
+        aria-describedby={error ? `${id}-error` : undefined}
+        onClick={() => (isOpen ? setIsOpen(false) : open())}
+        onKeyDown={keyboard}
+        onBlur={() => setIsOpen(false)}
+        className={`w-full flex items-center justify-between gap-3 rounded-xl border bg-white text-right transition-colors outline-none focus-visible:ring-2 focus-visible:ring-zafting-accent/25 disabled:cursor-not-allowed disabled:opacity-50 ${size === "sm" ? "px-3 py-2 text-sm min-h-10" : "px-4 py-3 text-sm min-h-12"} ${error ? "border-red-500" : isOpen ? "border-zafting-accent ring-1 ring-zafting-accent/20" : "border-gray-200 hover:border-zafting-accent/40"}`}
       >
         <span
-          className={`${selectedOption ? `text-gray-900 ${selectedOption.className || ''}` : 'text-gray-400'}`}
+          className={`truncate ${selected ? `text-zafting-text ${selected.className || ""}` : "text-gray-400"}`}
         >
-          {selectedOption ? selectedOption.label : placeholder}
+          {selected?.label ?? placeholder}
         </span>
         <ChevronDown
-          size={20}
-          className={`text-gray-400 transition-transform duration-200 ${
-            isOpen ? 'rotate-180' : ''
-          }`}
+          size={18}
+          aria-hidden
+          className={`shrink-0 text-gray-400 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`}
         />
-      </div>
-
-      {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl border border-gray-100 shadow-lg z-50 max-h-60 overflow-y-auto">
-          {options.length > 0 ? (
-            <div className="p-1">
-              {options.map((opt) => (
-                (() => {
-                  const isSelected = value === opt.value;
-                  const base =
-                    'px-3 py-2.5 rounded-lg cursor-pointer flex items-center justify-between transition-colors';
-                  const selected =
-                    opt.selectedClassName || 'bg-[#1E6F52]/5 text-[#1E6F52] font-medium';
-                  const notSelected = `text-gray-700 hover:bg-gray-50 ${opt.className || ''}`;
-                  const className = `${base} ${isSelected ? selected : notSelected}`;
-
-                  return (
+      </button>
+      {isOpen &&
+        !disabled &&
+        createPortal(
+          <div
+            ref={menu}
+            id={`${id}-list`}
+            role="listbox"
+            aria-label={ariaLabel ?? label ?? placeholder}
+            dir="rtl"
+            style={{ position: "fixed", ...position, zIndex: 10000 }}
+            onMouseDown={(event) => event.preventDefault()}
+            className="overflow-y-auto overscroll-contain rounded-xl border border-zafting-accent/15 bg-white p-1.5 shadow-xl shadow-zafting-accent/10 text-sm font-persian"
+          >
+            {options.length ? (
+              options.map((option, index) => (
                 <div
-                  key={opt.value}
-                  className={className}
-                  onClick={() => handleSelect(opt.value)}
+                  key={option.value}
+                  id={`${id}-option-${index}`}
+                  role="option"
+                  aria-selected={value === option.value}
+                  aria-disabled={option.disabled}
+                  onPointerMove={() => !option.disabled && setActive(index)}
+                  onClick={() => choose(index)}
+                  className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg transition-colors ${option.disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer"} ${value === option.value ? option.selectedClassName || "bg-zafting-accent-soft/60 text-zafting-accent font-medium" : active === index ? "bg-zafting-accent/5 text-zafting-text" : `text-gray-700 ${option.className || ""}`}`}
                 >
-                  <span>{opt.label}</span>
-                  {value === opt.value && <Check size={16} />}
+                  <span>{option.label}</span>
+                  {value === option.value && (
+                    <Check size={16} aria-hidden className="shrink-0" />
+                  )}
                 </div>
-                  );
-                })()
-              ))}
-            </div>
-          ) : (
-            <div className="p-4 text-center text-gray-400 text-sm">
-              موردی یافت نشد
-            </div>
-          )}
-        </div>
+              ))
+            ) : (
+              <p className="p-4 text-center text-gray-400">موردی یافت نشد</p>
+            )}
+          </div>,
+          document.body,
+        )}
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-xs text-red-500">
+          {error}
+        </p>
       )}
-
-      {error && <p className="mt-1 text-xs text-red-500">{error}</p>}
     </div>
   );
 };

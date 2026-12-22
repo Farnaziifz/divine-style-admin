@@ -1,3 +1,4 @@
+import { Select } from '../components/common/Select';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import {
@@ -377,32 +378,8 @@ const Dashboard = () => {
                   فروش روزانه در ماه
                 </h2>
                 <div className="flex items-center gap-2">
-                  <select
-                    value={dailyYear}
-                    onChange={(e) => setDailyYear(Number(e.target.value))}
-                    className="px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white"
-                  >
-                    {jalaliYearOptions.map((y) => (
-                      <option key={y} value={y}>
-                        {y}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    value={dailyMonth}
-                    onChange={(e) => setDailyMonth(Number(e.target.value))}
-                    className="px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white"
-                  >
-                    {JALALI_MONTH_NAMES.map((name, idx) => {
-                      const monthNum = idx + 1;
-                      if (monthNum > maxDailyMonth) return null;
-                      return (
-                        <option key={monthNum} value={monthNum}>
-                          {name}
-                        </option>
-                      );
-                    })}
-                  </select>
+                  <Select value={dailyYear} onChange={(e) => setDailyYear(Number(e.target.value))} options={jalaliYearOptions.map(y => ({ value: y, label: String(y) }))} ariaLabel="سال گزارش روزانه" size="sm" fullWidth={false} className="min-w-28" />
+                  <Select value={dailyMonth} onChange={(e) => setDailyMonth(Number(e.target.value))} options={JALALI_MONTH_NAMES.map((label, i) => ({ value: i + 1, label })).filter(o => o.value <= maxDailyMonth)} ariaLabel="ماه گزارش روزانه" size="sm" fullWidth={false} className="min-w-28" />
                 </div>
               </div>
               <div className="p-5">
@@ -429,10 +406,10 @@ const Dashboard = () => {
                           tickFormatter={(v) => formatNumber(v)}
                         />
                         <Tooltip
-                          formatter={(value: any, name: any) =>
+                          formatter={(value, name) =>
                             name === 'onlinePayableAmount'
-                              ? [formatToman(value), 'فروش سایت']
-                              : [formatToman(value), 'فروش حضوری/اینستا']
+                              ? [formatToman(Number(value)), 'فروش سایت']
+                              : [formatToman(Number(value)), 'فروش حضوری/اینستا']
                           }
                           labelFormatter={(day) => `روز ${formatNumber(Number(day))}`}
                         />
@@ -465,17 +442,7 @@ const Dashboard = () => {
                 <h2 className="text-lg font-bold text-zafting-text">
                   فروش ماهانه در سال
                 </h2>
-                <select
-                  value={monthlyYear}
-                  onChange={(e) => setMonthlyYear(Number(e.target.value))}
-                  className="px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white"
-                >
-                  {jalaliYearOptions.map((y) => (
-                    <option key={y} value={y}>
-                      {y}
-                    </option>
-                  ))}
-                </select>
+                <Select value={monthlyYear} onChange={(e) => setMonthlyYear(Number(e.target.value))} options={jalaliYearOptions.map(y => ({ value: y, label: String(y) }))} ariaLabel="سال گزارش ماهانه" size="sm" fullWidth={false} className="min-w-28" />
               </div>
               <div className="p-5">
                 {monthlyLoading ? (
@@ -497,12 +464,12 @@ const Dashboard = () => {
                           tickFormatter={(v) => formatNumber(v)}
                         />
                         <Tooltip
-                          formatter={(value: any, name: any) =>
+                          formatter={(value, name) =>
                             name === 'payableAmount'
-                              ? [formatToman(value), 'فروش']
+                              ? [formatToman(Number(value)), 'فروش']
                               : name === 'netProfit'
-                                ? [formatToman(value), 'سود خالص']
-                                : [formatNumber(value), 'تعداد سفارش']
+                                ? [formatToman(Number(value)), 'سود خالص']
+                                : [formatNumber(Number(value)), 'تعداد سفارش']
                           }
                         />
                         <Legend
