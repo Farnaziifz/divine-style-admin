@@ -35,6 +35,7 @@ export interface MonthlyReportResponse {
   monthName: string;
   monthLength: number;
   online: {
+    snappFeeAmount: number;
     ordersCount: number;
     itemsCount: number;
     totalAmount: number;
@@ -47,6 +48,7 @@ export interface MonthlyReportResponse {
     netProfit: number;
   };
   offline: {
+    snappFeeAmount: number;
     salesCount: number;
     totalAmount: number;
     discountAmount: number;

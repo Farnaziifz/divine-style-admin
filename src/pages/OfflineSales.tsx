@@ -72,6 +72,8 @@ const OfflineSales = () => {
 
   const columns: Column<OfflineSale>[] = [
     { key: 'channel', title: 'محل فروش', render: (s) => s.channel },
+    { key: 'paymentMethod', title: 'روش پرداخت', render: s => s.paymentMethod === 'SNAPPPAY' ? 'لینک اسنپ‌پی' : s.paymentMethod === 'CARD' ? 'کارت‌خوان' : 'نقدی / انتقال' },
+    { key: 'snappFeeAmount', title: 'کارمزد اسنپ‌پی', render: s => formatPrice(s.snappFeeAmount ?? 0) },
     { key: 'soldAt', title: 'تاریخ', render: (s) => formatDateTime(s.soldAt) },
     {
       key: 'items',

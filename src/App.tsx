@@ -26,6 +26,7 @@ import EditOfflineSale from './pages/EditOfflineSale';
 import OfflineSalesReport from './pages/OfflineSalesReport';
 import SalesDetailReport from './pages/SalesDetailReport';
 import MonthlySalesReport from './pages/MonthlySalesReport';
+import SnappFinance from './pages/SnappFinance';
 import DiscountCodes from './pages/DiscountCodes';
 import Events from './pages/Events';
 import EventDetail from './pages/EventDetail';
@@ -129,6 +130,7 @@ function App() {
           <Route path="orders/:orderCode" element={<OrderDetail />} />
           <Route path="sales/detail" element={<SalesDetailReport />} />
           <Route path="sales/monthly" element={<MonthlySalesReport />} />
+          <Route path="sales/snapp-finance" element={<SnappFinance />} />
           <Route path="offline-sales" element={<OfflineSales />} />
           <Route path="offline-sales/create" element={<CreateOfflineSale />} />
           <Route path="offline-sales/:id/edit" element={<EditOfflineSale />} />

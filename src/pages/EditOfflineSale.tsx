@@ -1,3 +1,4 @@
+import { SnappPaymentFields, type ManualPayment } from '../components/features/SnappPaymentFields';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ChevronDown, Loader2, Plus, Search, X } from 'lucide-react';
@@ -157,6 +158,7 @@ const EditOfflineSale = () => {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [channel, setChannel] = useState('');
+  const [payment, setPayment] = useState<ManualPayment>({ method: 'CASH', fee: '', expected: '', reference: '' });
   const [commissionPercent, setCommissionPercent] = useState('');
   const [discountAmount, setDiscountAmount] = useState('');
   const [note, setNote] = useState('');
@@ -186,6 +188,7 @@ const EditOfflineSale = () => {
       .then((sale) => {
         if (cancelled) return;
         setChannel(sale.channel);
+        setPayment({ method: sale.paymentMethod ?? 'CASH', fee: sale.snappFinance ? String(sale.snappFinance.feePercent) : '', expected: sale.snappFinance?.expectedSource === 'MANUAL' && sale.snappFinance.expectedAt ? isoToGregorianYmd(sale.snappFinance.expectedAt) : '', reference: sale.paymentReference ?? '' });
         setCommissionPercent(
           sale.commissionPercent != null ? String(Number(sale.commissionPercent)) : '',
         );
@@ -269,9 +272,10 @@ const EditOfflineSale = () => {
     const payableAmount = totalAmount - discount;
     const commission = Number(commissionPercent) || 0;
     const commissionAmount = commission ? (payableAmount * commission) / 100 : 0;
-    const netAmount = payableAmount - commissionAmount;
+    const snappFee = payment.method === 'SNAPPPAY' ? payableAmount * Number(payment.fee || 0) / 100 : 0;
+    const netAmount = payableAmount - commissionAmount - snappFee;
     return { totalAmount, discount, payableAmount, commissionAmount, netAmount };
-  }, [items, discountAmount, commissionPercent]);
+  }, [items, discountAmount, commissionPercent, payment]);
 
   const handleSubmit = async () => {
     if (!id) return;
@@ -294,17 +298,25 @@ const EditOfflineSale = () => {
       return;
     }
 
+    if (payment.method === 'SNAPPPAY' && (payment.fee === '' || !Number.isFinite(Number(payment.fee)))) {
+      setError('درصد مؤثر کارمزد اسنپ‌پی را وارد کنید');
+      return;
+    }
     setIsSubmitting(true);
     try {
       await offlineSaleService.update(id, {
         channel: channel.trim(),
+        paymentMethod: payment.method,
+        paymentReference: payment.reference || undefined,
+        snappFeePercent: payment.method === 'SNAPPPAY' && payment.fee !== '' ? Number(payment.fee) : undefined,
+        snappExpectedAt: payment.method === 'SNAPPPAY' && payment.expected ? `${payment.expected}T12:00:00+03:30` : undefined,
         commissionPercent: commissionPercent ? Number(commissionPercent) : undefined,
         discountAmount: discountAmount ? Number(discountAmount) : undefined,
         note: note.trim() || undefined,
         customerMobile: mobile || undefined,
         customerName: mobile ? customerName.trim() || undefined : undefined,
         sendSms: mobile && mobile !== originalMobile ? sendSms : undefined,
-        soldAt: new Date(`${soldAt}T12:00:00`).toISOString(),
+        soldAt: new Date(`${soldAt}T12:00:00+03:30`).toISOString(),
         items: items.map(({ productId, productVariantId, quantity: qty, unitPrice: price }) => ({
           productId,
           productVariantId,
@@ -466,6 +478,7 @@ const EditOfflineSale = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">تاریخ فروش</label>
             <PersianDatePicker value={soldAt} onChange={setSoldAt} maxDate={gregorianYmdToday()} />
           </div>
+          <SnappPaymentFields value={payment} onChange={setPayment} />
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               درصد کمیسیون محل فروش (اختیاری)
@@ -568,7 +581,7 @@ const EditOfflineSale = () => {
         </div>
         <div className="flex justify-between text-base font-bold border-t border-gray-100 pt-2 mt-2">
           <span className="text-gray-900">مبلغ خالص</span>
-          <span className="text-zafting-accent">{formatPrice(summary.netAmount)}</span>
+          <span className="text-zafting-accent">{formatPrice(summary.netAmount)}{payment.method === 'SNAPPPAY' && <small className="block">پس از کسر کارمزد اسنپ‌پی ({payment.fee}٪)</small>}</span>
         </div>
       </div>
 

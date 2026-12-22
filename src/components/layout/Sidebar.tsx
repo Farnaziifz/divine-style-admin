@@ -74,6 +74,7 @@ const Sidebar = ({ mobileOpen = false, onNavigate }: SidebarProps) => {
           children: [
             { name: 'داشبورد', path: '/' },
             { name: 'گزارش فروش ماهانه', path: '/sales/monthly' },
+            { name: 'حساب و تسویهٔ اسنپ‌پی', path: '/sales/snapp-finance' },
           ],
         }
       : { name: 'داشبورد', icon: LayoutDashboard, path: '/' },

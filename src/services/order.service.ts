@@ -73,6 +73,7 @@ export interface OrderFinancials {
   itemsQuantity: number;
   costOfGoods: number;
   packagingCostForProfit: number;
+  snappFeeAmount?: number;
   netProfit: number;
   walletApplied: number;
 }

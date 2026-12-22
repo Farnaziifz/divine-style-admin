@@ -122,6 +122,7 @@ const SalesDetailReport = () => {
       title: 'بهای تمام‌شده',
       render: (row) => formatToman(row.costOfGoods),
     },
+    { key: 'snappFeeAmount', title: 'کارمزد اسنپ‌پی', render: row => formatToman(row.snappFeeAmount ?? 0) },
     {
       key: 'netProfit',
       title: 'سود خالص',

@@ -3,6 +3,13 @@ import gregorian from 'react-date-object/calendars/gregorian';
 import persian from 'react-date-object/calendars/persian';
 import persian_fa from 'react-date-object/locales/persian_fa';
 
+/** Calendar date in Tehran, independent of the operator's browser timezone. */
+export function isoToGregorianYmd(value: string): string {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(value));
+  const part = (name: string) => parts.find(p => p.type === name)?.value ?? '';
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
 /** تاریخ میلادی YYYY-MM-DD را به رشتهٔ نمایشی شمسی (مثلاً برای پیش‌نمایش) تبدیل می‌کند */
 export function formatGregorianYmdToPersianLong(ymd: string): string {
   if (!ymd?.trim()) return '—';

@@ -15,6 +15,10 @@ export interface OfflineSaleItem {
 export interface OfflineSale {
   id: string;
   channel: string;
+  paymentMethod?: 'CASH' | 'CARD' | 'SNAPPPAY';
+  paymentReference?: string;
+  snappFeeAmount?: string;
+  snappFinance?: { feePercent: string; expectedAt: string | null; expectedSource?: string };
   commissionPercent: string | null;
   discountAmount: string;
   totalAmount: string;
@@ -48,6 +52,10 @@ export interface CreateOfflineSaleItemPayload {
 }
 
 export interface CreateOfflineSalePayload {
+  paymentMethod?: 'CASH' | 'CARD' | 'SNAPPPAY';
+  paymentReference?: string;
+  snappFeePercent?: number;
+  snappExpectedAt?: string;
   channel: string;
   commissionPercent?: number;
   discountAmount?: number;

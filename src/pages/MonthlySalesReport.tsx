@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import {
   Bar,
   CartesianGrid,
@@ -136,6 +137,7 @@ const MonthlySalesReport = () => {
         </div>
       </div>
 
+      <Link to="/sales/snapp-finance" className="block mb-5 text-blue-700">مشاهدهٔ کارمزد، مطالبات و واریزهای واقعی اسنپ‌پی ←</Link>
       {error ? (
         <div className="mb-6 bg-red-50 border border-red-100 text-red-700 rounded-xl p-4 text-sm">
           {error}
@@ -208,6 +210,7 @@ const MonthlySalesReport = () => {
                 <Row label="بهای تمام‌شده کالا" value={report.online.costOfGoods} negative />
                 <Row label="هزینه ارسال" value={report.online.shippingCost} negative />
                 <Row label="هزینه بسته‌بندی" value={report.online.packagingCost} negative />
+                <Row label="کارمزد اسنپ‌پی" value={report.online.snappFeeAmount ?? 0} negative />
                 <Row label="سود خالص سایت" value={report.online.netProfit} strong />
               </div>
               <p className="mt-3 text-xs text-gray-500">
@@ -224,7 +227,8 @@ const MonthlySalesReport = () => {
                 <Row label="فروش (قبل از تخفیف)" value={report.offline.totalAmount} />
                 <Row label="تخفیف" value={report.offline.discountAmount} negative />
                 <Row label="مبلغ پرداختی مشتری" value={report.offline.payableAmount} />
-                <Row label="کمیسیون" value={report.offline.commissionAmount} negative />
+                <Row label="کمیسیون محل فروش" value={report.offline.commissionAmount} negative />
+                <Row label="کارمزد لینک اسنپ‌پی" value={report.offline.snappFeeAmount ?? 0} negative />
                 <Row label="خالص دریافتی" value={report.offline.netAmount} />
                 <Row label="بهای تمام‌شده کالا" value={report.offline.costOfGoods} negative />
                 <Row label="سود خالص حضوری/اینستا" value={report.offline.netProfit} strong />

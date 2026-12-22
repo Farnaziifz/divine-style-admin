@@ -15,6 +15,7 @@ export interface SalesDetailRow {
   costOfGoods: string;
   packagingCost: string;
   netProfit: string;
+  snappFeeAmount: number;
 }
 
 export interface SalesDetailResponse {

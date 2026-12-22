@@ -648,6 +648,7 @@ const OrderDetail = () => {
                 <div className="pt-3 mt-2 border-t border-gray-100 space-y-2">
                   <div className="flex justify-between"><span>بهای تمام‌شده کالاها</span><span>{formatPrice(order.financials.costOfGoods)}</span></div>
                   <div className="flex justify-between"><span>هزینه بسته‌بندی (محاسبهٔ سود)</span><span>{formatPrice(order.financials.packagingCostForProfit)}</span></div>
+                  <div className="flex justify-between"><span>کارمزد اسنپ‌پی</span><span>{formatPrice(order.financials.snappFeeAmount ?? 0)}</span></div>
                   <div className={`flex justify-between font-bold ${order.financials.netProfit < 0 ? 'text-red-600' : 'text-emerald-700'}`}>
                     <span>سود خالص</span><span>{formatPrice(order.financials.netProfit)}</span>
                   </div>
