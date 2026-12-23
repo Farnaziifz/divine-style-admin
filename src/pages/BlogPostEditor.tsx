@@ -14,6 +14,8 @@ import {
   type BlogPostStatus,
 } from '../services/blogPost.service';
 import { toEnglishDigits } from '../utils/digits';
+import BlogBuilder from '../components/blog/BlogBuilder';
+import { BLOG_CONTENT_PREFIX, parseBlogBlocks, type BlogBlock } from '../components/blog/blogContent';
 
 const formatDateTime = (value?: string | null) => {
   if (!value) return '-';
@@ -45,6 +47,8 @@ const BlogPostEditor = () => {
   const [slug, setSlug] = useState('');
   const [excerpt, setExcerpt] = useState('');
   const [content, setContent] = useState('');
+  const [blocks, setBlocks] = useState<BlogBlock[]>([{ type: 'paragraph', text: '' }]);
+  const [builderEnabled, setBuilderEnabled] = useState(!isEdit);
 
   const [coverImageUrl, setCoverImageUrl] = useState<string | null>(null);
   const [coverImageAlt, setCoverImageAlt] = useState('');
@@ -69,14 +73,15 @@ const BlogPostEditor = () => {
   }, []);
 
   useEffect(() => {
+    if (!isEdit && categories.length > 0) setCategoryId(prev => prev || categories[0].id);
+  }, [categories, isEdit]);
+
+  useEffect(() => {
     let cancelled = false;
     setIsLoading(true);
     const load = async () => {
       try {
         if (!isEdit) {
-          if (categories.length > 0) {
-            setCategoryId((prev) => prev || categories[0].id);
-          }
           setPost(null);
           return;
         }
@@ -94,6 +99,9 @@ const BlogPostEditor = () => {
         setSlug(data.slug);
         setExcerpt(data.excerpt || '');
         setContent(data.content || '');
+        const parsedBlocks = parseBlogBlocks(data.content || '');
+        setBuilderEnabled(parsedBlocks !== null);
+        if (parsedBlocks) setBlocks(parsedBlocks);
         setCoverImageUrl(data.coverImageUrl);
         setCoverImageAlt(data.coverImageAlt || '');
         setCoverFile(null);
@@ -118,7 +126,7 @@ const BlogPostEditor = () => {
     return () => {
       cancelled = true;
     };
-  }, [categories, id, isEdit]);
+  }, [id, isEdit]);
 
   useEffect(() => {
     if (coverFile) {
@@ -147,8 +155,18 @@ const BlogPostEditor = () => {
       alert('دسته‌بندی الزامی است');
       return;
     }
-    if (!content.trim()) {
+    const articleContent = builderEnabled
+      ? BLOG_CONTENT_PREFIX + JSON.stringify({ version: 1, blocks })
+      : content;
+    const hasBody = builderEnabled
+      ? blocks.some(block => block.type === 'product' ? Boolean(block.productId) : block.type === 'faq' ? block.items.some(item => item.question.trim() && item.answer.trim()) : block.type === 'table' ? block.rows.some(row => row.some(cell => cell.trim())) : block.type === 'list' ? block.items.some(item => item.trim()) : block.type === 'legacyHtml' ? Boolean(block.html.trim()) : Boolean(block.text.trim()))
+      : Boolean(content.trim());
+    if (!hasBody) {
       alert('متن کامل پست الزامی است');
+      return;
+    }
+    if (builderEnabled && blocks.some(block => block.type === 'product' && !block.productId)) {
+      alert('برای هر کارت خرید یک محصول انتخاب کنید');
       return;
     }
 
@@ -169,7 +187,7 @@ const BlogPostEditor = () => {
         title: title.trim(),
         ...(slug.trim() ? { slug: slug.trim() } : {}),
         excerpt: excerpt.trim(),
-        content,
+        content: articleContent,
         ...(coverImageUrl ? { coverImageUrl } : {}),
         coverImageAlt: coverImageAlt.trim(),
         seoTitle: seoTitle.trim(),
@@ -334,10 +352,14 @@ const BlogPostEditor = () => {
               />
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                متن کامل
-              </label>
+            {builderEnabled ? <BlogBuilder blocks={blocks} onChange={setBlocks} /> : <div>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <label className="block text-sm font-medium text-gray-700">متن قدیمی مقاله</label>
+                <button type="button" onClick={() => {
+                  setBlocks([{ type: 'legacyHtml', html: content }]);
+                  setBuilderEnabled(true);
+                }} className="rounded-lg border border-emerald-200 px-3 py-2 text-xs text-emerald-800">تبدیل به صفحه‌ساز</button>
+              </div>
               <div className="bg-white border border-gray-300 rounded-lg">
                 <div className="flex items-center gap-2 p-2 border-b border-gray-200">
                   <button
@@ -395,7 +417,7 @@ const BlogPostEditor = () => {
                   dangerouslySetInnerHTML={{ __html: content }}
                 />
               </div>
-            </div>
+            </div>}
           </div>
         </div>
 
