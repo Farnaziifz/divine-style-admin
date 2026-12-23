@@ -5,6 +5,9 @@ export interface Category {
   title: string;
   slug: string;
   description?: string;
+  seoHeading?: string | null;
+  buyingGuide?: string | null;
+  relatedArticleSlugs?: string[];
   image?: string;
   parentId?: string;
   children?: Category[];

@@ -17,6 +17,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { NumericInput } from '../components/common/NumericInput';
+import { blogPostService, type BlogPostListItem } from '../services/blogPost.service';
 
 const Categories = () => {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -33,6 +34,10 @@ const Categories = () => {
   // Form State
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [seoHeading, setSeoHeading] = useState('');
+  const [buyingGuide, setBuyingGuide] = useState('');
+  const [relatedArticleSlugs, setRelatedArticleSlugs] = useState<string[]>([]);
+  const [publishedArticles, setPublishedArticles] = useState<BlogPostListItem[]>([]);
   const [parentId, setParentId] = useState<string>('');
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -51,6 +56,12 @@ const Categories = () => {
     fetchCategories();
   }, [page]);
 
+  useEffect(() => {
+    blogPostService.getAll({ status: 'PUBLISHED', limit: 100 })
+      .then((response) => setPublishedArticles(response.data))
+      .catch(() => setPublishedArticles([]));
+  }, []);
+
   const fetchCategories = async () => {
     setIsLoading(true);
     try {
@@ -67,6 +78,9 @@ const Categories = () => {
   const resetForm = () => {
     setTitle('');
     setDescription('');
+    setSeoHeading('');
+    setBuyingGuide('');
+    setRelatedArticleSlugs([]);
     setParentId('');
     setImageFile(null);
     setImagePreview(null);
@@ -80,6 +94,9 @@ const Categories = () => {
     setEditingId(category.id);
     setTitle(category.title);
     setDescription(category.description || '');
+    setSeoHeading(category.seoHeading || '');
+    setBuyingGuide(category.buyingGuide || '');
+    setRelatedArticleSlugs(category.relatedArticleSlugs || []);
     setParentId(category.parentId || '');
     setImagePreview(category.image || null);
     setCodeStart(String(category.codeStart));
@@ -115,6 +132,9 @@ const Categories = () => {
       const formData = new FormData();
       formData.append('title', title);
       formData.append('description', description);
+      formData.append('seoHeading', seoHeading.trim());
+      formData.append('buyingGuide', buyingGuide.trim());
+      formData.append('relatedArticleSlugs', relatedArticleSlugs.join(','));
       if (parentId) formData.append('parentId', parentId);
       if (imageFile) {
         formData.append('image', imageFile);
@@ -287,6 +307,28 @@ const Categories = () => {
               rows={3}
             />
           </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">عنوان اصلی صفحه (H1)</label>
+            <input type="text" maxLength={180} value={seoHeading} onChange={(e) => setSeoHeading(e.target.value)} placeholder={title || 'مثال: خرید گوشواره زنانه | مدل‌های مینیمال، حلقه‌ای و مجلسی'} className="w-full px-3 py-2 border border-gray-300 rounded-lg" />
+            <p className="mt-1 text-xs text-gray-500">اگر خالی باشد، عنوان دسته‌بندی نمایش داده می‌شود.</p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">راهنمای انتخاب و خرید</label>
+            <textarea maxLength={4000} rows={6} value={buyingGuide} onChange={(e) => setBuyingGuide(e.target.value)} placeholder="نکات کاربردی انتخاب این دسته را برای خریدار بنویسید." className="w-full px-3 py-2 border border-gray-300 rounded-lg" />
+            <p className="mt-1 text-xs text-gray-500">متن در صفحهٔ دسته‌بندی دیده می‌شود. برای پاراگراف جدید Enter بزنید.</p>
+          </div>
+
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-medium text-gray-700">مقالات مرتبط</legend>
+            {publishedArticles.length === 0 ? <p className="text-xs text-gray-500">مقالهٔ منتشرشده‌ای برای انتخاب در دسترس نیست.</p> : publishedArticles.map((article) => (
+              <label key={article.slug} className="flex items-center gap-2 text-sm text-gray-700">
+                <input type="checkbox" checked={relatedArticleSlugs.includes(article.slug)} onChange={(event) => setRelatedArticleSlugs((current) => event.target.checked ? [...current, article.slug] : current.filter((slug) => slug !== article.slug))} />
+                {article.title}
+              </label>
+            ))}
+          </fieldset>
 
           <div>
             <Select
